@@ -64,7 +64,7 @@ const Hero: React.FC = () => {
                             <a key={label} href={href} className="hover:text-pink-500 transition-colors">{label}</a>
                         ))}
                     </nav>
-                    <span className="hidden lg:block w-12 h-12 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-400 ring-offset-2 ring-offset-white dark:ring-offset-[#21161d]"><img src={heroImage} alt={userName} className="w-full h-full object-cover object-[100%_15%] scale-[1.35]" /></span>
+                    <span className="hidden lg:block w-12 h-12 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-400 ring-offset-2 ring-offset-white dark:ring-offset-[#21161d]"><img src={heroImage} alt={userName} className="w-full h-full object-cover object-[68%_20%] [transform:translateX(-16%)_scale(1.45)]" /></span>
                     <div className="flex items-center gap-2 sm:gap-3">
                         <span className="hidden md:block"><SearchButton /></span>
                         {resumeUrl && <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex px-5 py-2.5 rounded-full bg-pink-500 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-pink-500/30 active:scale-95 transition">{t.nav.resume}</a>}
@@ -81,17 +81,16 @@ const Hero: React.FC = () => {
                     {/* Left info panel */}
                     <div className="order-3 lg:order-1 flex lg:flex-col flex-wrap items-center lg:items-start gap-3 px-2 sm:px-4 py-2 lg:py-6">
                         <div>
-                            <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Hello, I'm</p>
+                            <p className="hidden lg:block text-[11px] font-bold tracking-widest uppercase text-gray-400">Hello, I'm</p>
                             <div className="hidden lg:block mt-8 relative">
-                                <p className="text-[64px] xl:text-[76px] font-black uppercase text-gray-900 dark:text-white font-space leading-[0.9] tracking-tight">{userName.split(' ')[0]}</p>
+                                <p className="text-[54px] xl:text-[68px] font-black uppercase text-gray-900 dark:text-white font-space leading-[0.9] tracking-tight">{userName.split(' ')[0]}</p>
                                 <p className="relative inline-block mt-1 px-5 py-1 -rotate-2 rounded-[2rem] bg-[#3d0a24] shadow-xl">
                                     <span className="absolute -top-2 left-2 right-2 h-1.5 rounded-full bg-pink-500 -rotate-2" aria-hidden="true" />
-                                    <span className="text-[52px] xl:text-[64px] font-black italic uppercase text-white font-space leading-none tracking-tight">{userName.split(' ').slice(1).join(' ')}</span>
+                                    <span className="text-[46px] xl:text-[58px] font-black italic uppercase text-white font-space leading-none tracking-tight">{userName.split(' ').slice(1).join(' ')}</span>
                                 </p>
                                 <p className="mt-5 text-sm font-bold tracking-[0.35em] uppercase text-gray-700 dark:text-gray-200">German A1 Journey</p>
                                 <p className="mt-1 text-xs tracking-widest text-gray-400">Learning · Creating · Growing</p>
                             </div>
-                            <p className="lg:hidden text-5xl font-black text-gray-900 dark:text-white font-space leading-none mt-1">SA</p>
                             <p className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-500/10 border border-pink-200 dark:border-pink-500/30 text-pink-600 dark:text-pink-300 text-xs font-semibold">
                                 <span className="w-2 h-2 rounded-full bg-pink-500 animate-pulse" />
                                 {heroAvailableText || t.hero.availableForHire}
@@ -114,7 +113,7 @@ const Hero: React.FC = () => {
                     {/* Huge central photo */}
                     <div className="order-1 lg:order-2 relative rounded-[1.6rem] sm:rounded-[2rem] overflow-hidden bg-pink-100 min-h-[460px] sm:min-h-[560px] lg:min-h-0 h-full">
                         <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-top blur-2xl scale-110 opacity-60" />
-                        <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[82%_10%] scale-[1.02] lg:object-[74%_6%] lg:scale-[1.55] lg:origin-[74%_18%]" />
+                        <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[82%_10%] scale-[1.02] md:max-lg:[transform:translateX(-8%)_scale(1.12)] lg:object-[74%_6%] lg:scale-[1.55] lg:origin-[74%_18%]" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
                         <button
                             onClick={() => setLiked(v => !v)} aria-label="Like"
@@ -130,7 +129,7 @@ const Hero: React.FC = () => {
                     </div>
 
                     {/* Right icon rail */}
-                    <div className="order-2 lg:order-3 flex lg:flex-col flex-row flex-wrap justify-center items-center gap-2.5 py-3 lg:py-6">
+                    <div className="order-2 lg:order-3 hidden lg:flex lg:flex-col flex-row flex-wrap justify-center items-center gap-2.5 py-3 lg:py-6">
                         <button onClick={() => setLiked(v => !v)} aria-label="Like" className={`w-11 h-11 rounded-full grid place-items-center shadow transition active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-50 dark:bg-white/10 text-pink-500'}`}>♥</button>
                         {socials.map(s => (
                             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
@@ -143,30 +142,30 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* Bottom strip */}
-                <div className="mt-3 grid sm:grid-cols-[auto_1fr_auto] items-center gap-4 px-2 sm:px-4 py-3">
+                <div className="mt-3 grid sm:grid-cols-[auto_1fr_auto] items-center gap-4 px-2 sm:px-4 py-3 lg:pr-24">
                     <div className="flex items-center gap-3">
-                        <span className="block w-16 h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-300"><img src={heroImage} alt="" className="w-full h-full object-cover object-[100%_15%] scale-[1.35]" /></span>
+                        <span className="block w-16 h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-300"><img src={heroImage} alt="" className="w-full h-full object-cover object-[68%_20%] [transform:translateX(-16%)_scale(1.45)]" /></span>
                         <div>
                             <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Media</p>
                             <p className="font-bold text-gray-800 dark:text-gray-100 text-sm">{userName}</p>
                             <div className="flex gap-2 mt-2">
                                 {socials.map(s => (
-                                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="w-9 h-9 rounded-full grid place-items-center bg-pink-50 dark:bg-white/10 text-pink-600 dark:text-pink-300 border border-pink-100 hover:bg-pink-500 hover:text-white transition [&>svg]:w-[18px] [&>svg]:h-[18px]">{s.icon}</a>
+                                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="w-10 h-10 rounded-full grid place-items-center bg-pink-50 dark:bg-white/10 text-pink-600 dark:text-pink-300 border border-pink-100 hover:bg-pink-500 hover:text-white transition [&>svg]:w-[18px] [&>svg]:h-[18px]">{s.icon}</a>
                                 ))}
                             </div>
                         </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 sm:justify-center">
+                    <div className="hidden lg:flex flex-wrap items-center gap-2 sm:justify-center">
                         <span className="px-3 py-1.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-bold">Web Developer</span>
                         <span className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/15 text-xs font-semibold text-gray-600 dark:text-gray-300">Designer</span>
                         <span className="px-3 py-1.5 rounded-full border border-pink-200 bg-pink-50 dark:bg-pink-500/10 text-xs font-semibold text-pink-600 dark:text-pink-300">📍 {userLocation}</span>
                     </div>
-                    <div className="flex gap-3">
-                        <a href="#contact" className="flex items-center gap-1 px-5 py-3 rounded-full bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-lg shadow-pink-500/30 transition active:scale-95">
+                    <div className="flex flex-wrap gap-3">
+                        <a href="#contact" className="flex items-center gap-1 px-5 py-3 rounded-full whitespace-nowrap bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-lg shadow-pink-500/30 transition active:scale-95">
                             {t.hero.getInTouch} <ArrowRightIcon />
                         </a>
                         <a href={resumeUrl || undefined} target="_blank" rel="noopener noreferrer"
-                           className={`flex items-center gap-1 px-5 py-3 rounded-full border border-gray-200 dark:border-white/15 font-bold text-sm text-gray-700 dark:text-gray-200 hover:border-pink-300 hover:text-pink-500 transition active:scale-95 ${!resumeUrl ? 'opacity-50 pointer-events-none' : ''}`}>
+                           className={`flex items-center gap-1 px-5 py-3 rounded-full whitespace-nowrap border border-gray-200 dark:border-white/15 font-bold text-sm text-gray-700 dark:text-gray-200 hover:border-pink-300 hover:text-pink-500 transition active:scale-95 ${!resumeUrl ? 'opacity-50 pointer-events-none' : ''}`}>
                             <DownloadIcon /> {t.hero.downloadResume}
                         </a>
                     </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { MailIcon, PhoneIcon, LocationIcon, GithubIcon, LinkedInIcon, BehanceIcon, ExternalLinkIcon, LinkIcon, DribbbleIcon, InstagramIcon } from './Icons';
+import { MailIcon, PhoneIcon, LocationIcon, GithubIcon, LinkedInIcon, ExternalLinkIcon, InstagramIcon, FacebookIcon, YoutubeIcon, ThreadsIcon } from './Icons';
 import { supabase } from '../lib/supabaseClient';
 import { useToast } from './Toast';
 import gsap from 'gsap';
@@ -9,11 +9,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const InfoCard: React.FC<{ icon: React.ReactNode; title: string; value: string }> = ({ icon, title, value }) => (
-    <div className="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-100/50 dark:hover:bg-gray-800/40 transition-all duration-300">
-        <div className="text-primary mt-1 p-2 bg-primary/10 rounded-lg" data-magnetic>{icon}</div>
-        <div>
-            <h4 className="font-bold text-gray-850 dark:text-gray-200 text-sm uppercase tracking-wider">{title}</h4>
-            <p className="text-gray-500 dark:text-gray-400 mt-1 text-sm font-medium">{value}</p>
+    <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/60 backdrop-blur-md border border-white/80 shadow-[0_10px_30px_-12px_rgba(236,44,140,.35)] hover:bg-white/80 hover:-translate-y-0.5 transition-all duration-300">
+        <div className="shrink-0 text-white p-3 bg-gradient-to-br from-[#ec2c8c] to-[#7a103f] rounded-2xl shadow-lg shadow-pink-500/30" data-magnetic>{icon}</div>
+        <div className="min-w-0">
+            <h4 className="font-extrabold text-[#7a103f] text-xs uppercase tracking-[0.18em]">{title}</h4>
+            <p className="text-[#2d1220] mt-1 text-sm sm:text-base font-bold break-words">{value}</p>
         </div>
     </div>
 );
@@ -23,14 +23,14 @@ const SocialProfile: React.FC<{ icon: React.ReactNode; name: string; href: strin
         href={href} 
         target="_blank" 
         rel="noopener noreferrer" 
-        className="flex items-center justify-between p-3 rounded-xl border border-gray-200/50 dark:border-gray-800 bg-white/50 dark:bg-dark-card/50 text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary-light hover:border-primary/30 dark:hover:border-primary/30 transition-all duration-300 group"
+        className="flex items-center justify-between p-3 rounded-2xl border border-white/80 bg-white/60 backdrop-blur-md text-[#3b0a24] shadow-[0_10px_30px_-14px_rgba(236,44,140,.45)] hover:bg-white/85 hover:border-pink-300 hover:-translate-y-0.5 transition-all duration-300 group"
         data-magnetic
     >
         <div className="flex items-center gap-3">
-            <span className="text-gray-500 group-hover:text-primary transition-colors">{icon}</span>
-            <span className="text-sm font-bold uppercase tracking-wider">{name}</span>
+            <span className="shrink-0 grid place-items-center w-9 h-9 rounded-xl text-white bg-gradient-to-br from-[#ec2c8c] to-[#7a103f] shadow-md shadow-pink-500/30 [&>svg]:w-5 [&>svg]:h-5">{icon}</span>
+            <span className="text-sm font-extrabold uppercase tracking-wider text-[#3b0a24]">{name}</span>
         </div>
-        <ExternalLinkIcon className="opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <ExternalLinkIcon className="text-[#ec2c8c] opacity-60 group-hover:opacity-100 transition-opacity duration-300" />
     </a>
 );
 
@@ -122,16 +122,16 @@ const Contact: React.FC = () => {
     };
 
     return (
-        <section ref={containerRef} id="contact" className="py-24 bg-[#0d1116] border-t border-white/10 scroll-mt-20 relative overflow-hidden transition-colors duration-300 grid-bg">
+        <section ref={containerRef} id="contact" className="py-24 scroll-mt-20 relative overflow-hidden transition-colors duration-300">
             {/* Ambient glows */}
-            <div className="absolute top-1/4 right-0 w-80 h-80 bg-primary/5 rounded-full blur-[110px] pointer-events-none" />
-            <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-[130px] pointer-events-none" />
+            <div className="absolute top-1/4 right-0 w-80 h-80 bg-pink-400/25 rounded-full blur-[110px] pointer-events-none" />
+            <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-purple-400/25 rounded-full blur-[130px] pointer-events-none" />
 
             <div className="container mx-auto px-6 relative z-10">
                 <div className="contact-reveal-header text-center mb-16">
-                    <span className="text-primary font-bold text-xs uppercase tracking-widest bg-primary/10 border border-primary/20 px-3 py-1 rounded-full font-space">Get In Touch</span>
-                    <h2 className="text-3xl md:text-5xl font-extrabold mt-4 text-gray-905 dark:text-white tracking-tight font-space">{sectionTitles?.contact || t.contact.title}</h2>
-                    <p className="mt-4 text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto font-medium">
+                    <span className="text-[#7a103f] font-extrabold text-xs uppercase tracking-[0.2em] bg-white/60 backdrop-blur-md border border-white/80 shadow-[0_8px_24px_-10px_rgba(236,44,140,.5)] px-4 py-1.5 rounded-full font-space">✦ Get In Touch</span>
+                    <h2 className="text-3xl md:text-5xl font-extrabold mt-4 text-[#3b0a24] tracking-tight font-space">{sectionTitles?.contact || t.contact.title}</h2>
+                    <p className="mt-4 text-lg text-[#5b4351] max-w-xl mx-auto font-semibold">
                         {t.contact.subtitle}
                     </p>
                 </div>
@@ -143,7 +143,7 @@ const Contact: React.FC = () => {
                             href={content.bookingUrl.trim()}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold rounded-2xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-[1.02] transition-all duration-300"
+                            className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-[#ec2c8c] to-[#7a103f] text-white font-bold rounded-full shadow-lg shadow-pink-500/35 hover:shadow-pink-500/50 hover:scale-[1.02] transition-all duration-300"
                             data-magnetic
                         >
                             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -151,13 +151,13 @@ const Contact: React.FC = () => {
                             </svg>
                             Book a Strategy Call
                         </a>
-                        <p className="mt-3 text-xs font-bold text-gray-400 uppercase tracking-widest">
+                        <p className="mt-3 text-xs font-bold text-[#7a103f] uppercase tracking-widest">
                             Let's map out a plan for your product.
                         </p>
                     </div>
                 )}
 
-                <div className="contact-pane max-w-5xl mx-auto flex flex-col lg:flex-row gap-12 bg-[#14181f]/85 backdrop-blur-md p-6 sm:p-10 rounded-3xl shadow-2xl border border-white/10">
+                <div className="contact-pane glass-card max-w-5xl mx-auto flex flex-col lg:flex-row gap-10 lg:gap-12 p-6 sm:p-10 rounded-[2rem]">
                     {/* Left Pane (Details/Profiles) */}
                     <div className="lg:w-2/5 space-y-6">
                         <div className="space-y-4">
@@ -165,15 +165,15 @@ const Contact: React.FC = () => {
                             <InfoCard icon={<PhoneIcon />} title="Phone" value={contactInfo.phone} />
                             <InfoCard icon={<LocationIcon />} title="Location" value={contactInfo.location} />
                         </div>
-                        <div className="pt-6 border-t border-white/10">
-                             <h4 className="font-bold text-gray-900 dark:text-white text-sm uppercase tracking-wider mb-4 px-2">Professional Profiles</h4>
+                        <div className="pt-6 border-t border-pink-200/70">
+                             <h4 className="font-extrabold text-[#3b0a24] text-sm uppercase tracking-[0.18em] mb-4 px-2">Professional Profiles</h4>
                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                                <SocialProfile icon={<FacebookIcon />} name="Facebook" href="https://facebook.com/shariararafat.official" />
+                                <SocialProfile icon={<InstagramIcon />} name="Instagram" href="https://instagram.com/shariar_arafat_7" />
+                                <SocialProfile icon={<YoutubeIcon />} name="YouTube" href="https://www.youtube.com/@shariar_arafat_07" />
+                                <SocialProfile icon={<ThreadsIcon />} name="Threads" href="https://www.threads.com/@shariar_arafat.official" />
+                                <SocialProfile icon={<GithubIcon />} name="GitHub" href="https://github.com/shariarcode" />
                                 {socialLinks.linkedin && socialLinks.linkedin !== '#' && socialLinks.linkedin !== '' && <SocialProfile icon={<LinkedInIcon />} name="LinkedIn" href={socialLinks.linkedin} />}
-                                {socialLinks.github && socialLinks.github !== '#' && socialLinks.github !== '' && <SocialProfile icon={<GithubIcon />} name="GitHub" href={socialLinks.github} />}
-                                {socialLinks.behance && socialLinks.behance !== '#' && socialLinks.behance !== '' && <SocialProfile icon={<BehanceIcon />} name="Behance" href={socialLinks.behance} />}
-                                {socialLinks.website && socialLinks.website !== '#' && socialLinks.website !== '' && <SocialProfile icon={<LinkIcon />} name="Website" href={socialLinks.website} />}
-                                {socialLinks.dribbble && socialLinks.dribbble !== '#' && socialLinks.dribbble !== '' && <SocialProfile icon={<DribbbleIcon />} name="Dribbble" href={socialLinks.dribbble} />}
-                                {socialLinks.instagram && socialLinks.instagram !== '#' && socialLinks.instagram !== '' && <SocialProfile icon={<InstagramIcon />} name="Instagram" href={socialLinks.instagram} />}
                              </div>
                         </div>
                     </div>
@@ -192,7 +192,7 @@ const Contact: React.FC = () => {
                             />
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div>
-                                    <label htmlFor="name" className="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2 font-space">{t.contact.name}</label>
+                                    <label htmlFor="name" className="block text-xs font-extrabold text-[#7a103f] uppercase tracking-[0.18em] mb-2 font-space">{t.contact.name}</label>
                                     <input 
                                         type="text" 
                                         id="name" 
@@ -200,12 +200,12 @@ const Contact: React.FC = () => {
                                         value={formData.name} 
                                         onChange={handleChange} 
                                         required 
-                                        className="w-full px-4 py-3 border border-white/10 rounded-xl bg-[#0d1116] text-white placeholder-gray-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all font-medium text-sm font-space" 
+                                        className="w-full px-4 py-3.5 border border-pink-200/80 rounded-2xl bg-white/80 backdrop-blur-md text-[#2d1220] placeholder-[#b07a94] shadow-[inset_0_2px_8px_rgba(236,44,140,.08)] focus:outline-none focus:ring-2 focus:ring-[#ec2c8c]/60 focus:border-[#ec2c8c] transition-all font-semibold text-sm font-space" 
                                         placeholder={t.contact.name}
                                     />
                                 </div>
                                 <div>
-                                    <label htmlFor="email" className="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2 font-space">{t.contact.email}</label>
+                                    <label htmlFor="email" className="block text-xs font-extrabold text-[#7a103f] uppercase tracking-[0.18em] mb-2 font-space">{t.contact.email}</label>
                                     <input 
                                         type="email" 
                                         id="email" 
@@ -213,13 +213,13 @@ const Contact: React.FC = () => {
                                         value={formData.email} 
                                         onChange={handleChange} 
                                         required 
-                                        className="w-full px-4 py-3 border border-white/10 rounded-xl bg-[#0d1116] text-white placeholder-gray-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all font-medium text-sm font-space" 
+                                        className="w-full px-4 py-3.5 border border-pink-200/80 rounded-2xl bg-white/80 backdrop-blur-md text-[#2d1220] placeholder-[#b07a94] shadow-[inset_0_2px_8px_rgba(236,44,140,.08)] focus:outline-none focus:ring-2 focus:ring-[#ec2c8c]/60 focus:border-[#ec2c8c] transition-all font-semibold text-sm font-space" 
                                         placeholder={t.contact.email}
                                     />
                                 </div>
                             </div>
                             <div>
-                                <label htmlFor="subject" className="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2 font-space">Subject</label>
+                                <label htmlFor="subject" className="block text-xs font-extrabold text-[#7a103f] uppercase tracking-[0.18em] mb-2 font-space">Subject</label>
                                 <input 
                                     type="text" 
                                     id="subject" 
@@ -227,12 +227,12 @@ const Contact: React.FC = () => {
                                     value={formData.subject} 
                                     onChange={handleChange} 
                                     required 
-                                    className="w-full px-4 py-3 border border-white/10 rounded-xl bg-[#0d1116] text-white placeholder-gray-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all font-medium text-sm font-space" 
+                                    className="w-full px-4 py-3.5 border border-pink-200/80 rounded-2xl bg-white/80 backdrop-blur-md text-[#2d1220] placeholder-[#b07a94] shadow-[inset_0_2px_8px_rgba(236,44,140,.08)] focus:outline-none focus:ring-2 focus:ring-[#ec2c8c]/60 focus:border-[#ec2c8c] transition-all font-semibold text-sm font-space" 
                                     placeholder="Subject"
                                 />
                             </div>
                             <div>
-                                <label htmlFor="message" className="block text-xs font-bold text-gray-400 dark:text-gray-505 uppercase tracking-widest mb-2 font-space">{t.contact.message}</label>
+                                <label htmlFor="message" className="block text-xs font-extrabold text-[#7a103f] uppercase tracking-[0.18em] mb-2 font-space">{t.contact.message}</label>
                                 <textarea 
                                     id="message" 
                                     name="message" 
@@ -240,7 +240,7 @@ const Contact: React.FC = () => {
                                     value={formData.message} 
                                     onChange={handleChange} 
                                     required 
-                                    className="w-full px-4 py-3 border border-white/10 rounded-xl bg-[#0d1116] text-white placeholder-gray-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all font-medium text-sm resize-none font-space" 
+                                    className="w-full px-4 py-3.5 border border-pink-200/80 rounded-2xl bg-white/80 backdrop-blur-md text-[#2d1220] placeholder-[#b07a94] shadow-[inset_0_2px_8px_rgba(236,44,140,.08)] focus:outline-none focus:ring-2 focus:ring-[#ec2c8c]/60 focus:border-[#ec2c8c] transition-all font-semibold text-sm resize-none font-space" 
                                     placeholder={t.contact.message}
                                 />
                             </div>
@@ -248,7 +248,7 @@ const Contact: React.FC = () => {
                                 <button 
                                     type="submit" 
                                     disabled={status === 'loading'} 
-                                    className="w-full px-6 py-4 text-white font-bold rounded-xl shadow-lg shadow-primary/20 bg-gradient-to-r from-primary to-secondary hover:shadow-primary/35 hover:scale-[1.01] active:scale-100 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 uppercase tracking-wider text-xs font-space"
+                                    className="w-full px-6 py-4 text-white font-extrabold rounded-full shadow-xl shadow-pink-500/40 bg-gradient-to-r from-[#ec2c8c] via-[#d61c74] to-[#7a103f] hover:shadow-pink-500/55 hover:scale-[1.01] active:scale-100 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 uppercase tracking-[0.18em] text-xs font-space"
                                     data-magnetic
                                 >
                                     {status === 'loading' ? (
