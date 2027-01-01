@@ -163,7 +163,7 @@ const Expertise: React.FC = () => {
                                                 {skill.technologies.map((tech, techIdx) => (
                                                     <span 
                                                         key={techIdx} 
-                                                        className="text-xs text-gray-450 font-medium bg-[#14181f] border border-white/[0.04] px-2.5 py-1 rounded-md"
+                                                        className="text-xs text-[#3b0a24] font-bold glass-chip px-2.5 py-1 rounded-md"
                                                     >
                                                         {tech}
                                                     </span>

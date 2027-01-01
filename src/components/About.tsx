@@ -260,11 +260,11 @@ const About: React.FC = () => {
                                     whileHover={{ 
                                         scale: 1.08, 
                                         y: -3,
-                                        boxShadow: "0 0 20px rgba(0, 223, 143, 0.45)",
-                                        borderColor: "rgba(0, 223, 143, 0.9)",
-                                        color: "#ffffff"
+                                        boxShadow: "0 10px 24px -8px rgba(236, 44, 140, 0.45)",
+                                        borderColor: "rgba(236, 44, 140, 0.55)",
+                                        color: "#3b0a24"
                                     }}
-                                    className="px-5 py-2.5 bg-[#0d1116] border border-white/[0.08] rounded-full text-sm font-semibold text-gray-300 transition-colors duration-300 cursor-pointer select-none font-space"
+                                    className="px-5 py-2.5 glass-chip rounded-full text-sm font-bold text-[#3b0a24] transition-colors duration-300 cursor-pointer select-none font-space"
                                 >
                                     {chip}
                                 </motion.span>
