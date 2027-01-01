@@ -389,7 +389,66 @@ footer :is(h2,h3,h4,p,a,span){color:#5b4351}
 @keyframes heading-sweep{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
 .page-transition{animation:page-in .5s cubic-bezier(.22,1,.36,1) both}
 @keyframes page-in{from{opacity:0;transform:translateY(26px) scale(.995)}to{opacity:1;transform:none}}
+/* ── Premium motion v2 (2027-01-02): hero stagger, shine, marquee,
+   cursor glow, card tilt, nav pill ── */
+.hero-rise{animation:hero-rise .85s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s)}
+@keyframes hero-rise{from{opacity:0;transform:translateY(34px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.hero-photo-in{animation:hero-photo-in 1.05s cubic-bezier(.22,1,.36,1) both;animation-delay:.18s}
+@keyframes hero-photo-in{from{opacity:0;clip-path:inset(6% 4% 6% 4% round 3rem);transform:scale(.965)}to{opacity:1;clip-path:inset(0 0 0 0 round 2.8rem);transform:none}}
+.shine{position:relative;overflow:hidden;isolation:isolate}
+.shine::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);transform:translateX(-130%) skewX(-8deg);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover) and (pointer:fine){.shine:hover::after{transform:translateX(130%) skewX(-8deg)}}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:2.75rem;width:max-content;padding:.9rem 1.4rem;animation:marquee 26s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.cursor-glow{position:fixed;left:0;top:0;width:440px;height:440px;border-radius:50%;pointer-events:none;z-index:5;opacity:.55;background:radial-gradient(circle,rgba(236,44,140,.16) 0%,rgba(168,85,247,.10) 42%,transparent 68%);mix-blend-mode:multiply}
+@media (hover:none),(pointer:coarse){.cursor-glow{display:none}}
+@media (hover:hover) and (pointer:fine){
+  .glass-card{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .glass-card.tilting{transition:box-shadow .45s,border-color .45s}
+  .glass-card:hover{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px) scale(1.012)}
+  .glass-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 65%)}
+  .glass-card:hover::before{opacity:1}
+  #hero nav a{padding:.5rem .95rem;border-radius:999px;z-index:0}
+  #hero nav a::before{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(135deg,#fce7f3,#ede9fe);transform:scale(.55);opacity:0;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .3s;z-index:-1}
+  #hero nav a:hover::before{transform:scale(1);opacity:1}
+  #hero nav a::after{left:.95rem;right:calc(100% - .95rem);bottom:2px}
+  #hero nav a:hover::after{right:.95rem}
+  .rail-pop{transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .3s,border-color .3s,background .3s}
+  .rail-pop:hover{transform:translateY(-3px) scale(1.12)}
+}
+.page-transition{animation:page-in .55s cubic-bezier(.22,1,.36,1) both}
+/* All-device motion from reference videos (touch too, not hover-only):
+   hero sheen crossfade sweep, travelling sparkles, name float,
+   auto button shine, scroll-driven card flip-in where supported. */
+.hero-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:hero-sheen 7s cubic-bezier(.22,1,.36,1) 1.2s infinite}
+@keyframes hero-sheen{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
+.sparkle{position:absolute;pointer-events:none;color:#fff;text-shadow:0 0 14px rgba(236,44,140,.9),0 0 4px #ec2c8c;opacity:0;animation:sparkle-travel 9s ease-in-out infinite}
+.sparkle-1{left:12%;bottom:22%;font-size:20px}
+.sparkle-2{left:46%;bottom:12%;font-size:15px;animation-delay:2.6s}
+.sparkle-3{left:74%;bottom:30%;font-size:17px;animation-delay:5.1s;color:#fde68a}
+@keyframes sparkle-travel{0%{opacity:0;transform:translate(0,26px) rotate(0deg) scale(.6)}18%{opacity:1}55%{opacity:.95;transform:translate(46px,-120px) rotate(140deg) scale(1.1)}82%{opacity:0;transform:translate(80px,-210px) rotate(220deg) scale(.7)}100%{opacity:0;transform:translate(80px,-210px)}}
+.name-blob{animation:name-float 5.5s ease-in-out infinite}
+@keyframes name-float{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-1.2deg) translateY(-5px)}}
+@media (hover:none),(pointer:coarse){
+  .shine::after{animation:shine-auto 4.6s cubic-bezier(.22,1,.36,1) infinite}
+  @keyframes shine-auto{0%,55%{transform:translateX(-130%) skewX(-8deg)}85%,100%{transform:translateX(130%) skewX(-8deg)}}
+  .glass-card:active{transform:scale(.985)}
+}
+@supports (animation-timeline:view()){
+  .scroll-flip{animation:scroll-flip linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes scroll-flip{from{opacity:.25;transform:perspective(1000px) rotateX(9deg) translateY(46px) scale(.97)}to{opacity:1;transform:none}}
+  .section-heading{animation:heading-rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  @keyframes heading-rise{from{opacity:.3;transform:translateY(30px)}to{opacity:1;transform:none}}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .glass-card:hover,a[class*="rounded-full"]:hover,button[class*="rounded-full"]:hover{transform:none}
+  .hero-rise,.hero-photo-in{animation:none;opacity:1;clip-path:none}
+  .marquee-track{animation:none}
+  .cursor-glow{display:none}
+  .shine::after{display:none}
+  .hero-sheen,.sparkle{display:none}
+  .name-blob,.scroll-flip,.section-heading{animation:none}
 }

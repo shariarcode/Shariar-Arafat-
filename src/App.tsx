@@ -4,6 +4,7 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import PremiumMotion from './components/PremiumMotion';
 import About from './components/About';
 import Expertise from './components/Expertise';
 import Services from './components/Services';
@@ -249,7 +250,22 @@ const AppInner: React.FC = () => {
             <main className="relative z-10">
                 {['hero','dashboard','about','skills','work','german','course','contact'].map(id => {
                     const Component = SECTION_COMPONENTS[id];
-                    return Component ? <Component key={id} /> : null;
+                    if (!Component) return null;
+                    if (id === 'dashboard') return (
+                        <React.Fragment key={id}>
+                            <div className="marquee bg-[linear-gradient(90deg,#ffe4d6,#ffd6e8,#d9d4ff,#bdeee6)]" aria-hidden="true">
+                                <div className="marquee-track font-space font-black uppercase tracking-[0.22em] text-sm text-[#7c1d4e]">
+                                    {[0,1].map(copy => (
+                                        <span key={copy} className="flex gap-11 shrink-0">
+                                            {['Web Developer','Designer','German A1 Journey','Creative Thinker','Portfolio','Bangladesh'].map(w => <span key={w} className="flex items-center gap-11">{w}<span className="text-pink-500">✦</span></span>)}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                            <Component />
+                        </React.Fragment>
+                    );
+                    return <Component key={id} />;
                 })}
             </main>
         );
@@ -262,6 +278,7 @@ const AppInner: React.FC = () => {
             <CommandPalette />
             <Suspense fallback={null}>
                 <CustomCursor />
+            <PremiumMotion />
             </Suspense>
             <Header />
             

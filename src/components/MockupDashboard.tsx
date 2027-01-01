@@ -2,7 +2,7 @@ import React from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import FadeIn from './FadeIn';
 
-const glass = "rounded-[1.8rem] bg-white/55 backdrop-blur-xl border border-white/70 shadow-[0_24px_60px_-24px_rgba(147,51,234,.35),inset_0_1px_0_rgba(255,255,255,.9)]";
+const glass = "scroll-flip rounded-[1.8rem] bg-white/55 backdrop-blur-xl border border-white/70 shadow-[0_24px_60px_-24px_rgba(147,51,234,.35),inset_0_1px_0_rgba(255,255,255,.9)]";
 const glossy = "flex items-center gap-3 px-5 py-3.5 rounded-2xl text-white font-bold shadow-[inset_0_2px_3px_rgba(255,255,255,.55),0_16px_36px_-12px_rgba(147,51,234,.6)] hover:brightness-110 active:scale-[.98] transition";
 
 const MockupDashboard: React.FC = () => {
