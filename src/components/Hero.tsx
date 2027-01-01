@@ -68,7 +68,7 @@ const Hero: React.FC = () => {
                     <div className="flex items-center gap-2 sm:gap-3">
                         <span className="hidden md:block"><SearchButton /></span>
                         {resumeUrl && <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex px-5 py-2.5 rounded-full bg-pink-500 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-pink-500/30 active:scale-95 transition">{t.nav.resume}</a>}
-                        <span className="hidden sm:grid w-9 h-9 place-items-center text-gray-700" aria-hidden="true">▤</span><span className="hidden sm:grid w-9 h-9 place-items-center text-gray-700" aria-hidden="true">◉</span><span className="text-pink-500 text-xl leading-none" aria-hidden="true">★</span><span className="hidden sm:block text-gray-800 font-black" aria-hidden="true">➔</span><span className="font-black italic text-2xl tracking-tighter text-gray-900" aria-hidden="true">SA</span>
+                        <span className="hidden sm:grid w-9 h-9 place-items-center text-gray-700" aria-hidden="true">▤</span><span className="hidden sm:grid w-9 h-9 place-items-center text-gray-700" aria-hidden="true">◉</span><span className="hidden sm:block text-pink-500 text-xl leading-none" aria-hidden="true">★</span><span className="hidden sm:block text-gray-800 font-black" aria-hidden="true">➔</span><span className="hidden lg:block font-black italic text-2xl tracking-tighter text-gray-900" aria-hidden="true">SA</span>
                         <button onClick={() => window.dispatchEvent(new Event('open-portfolio-menu'))} aria-label="Open menu" className="p-2.5 rounded-full text-gray-600 dark:text-gray-200 hover:bg-pink-50 dark:hover:bg-white/10 active:scale-95 transition"><MenuIcon className="w-6 h-6" /></button>
                     </div>
                 </div>
@@ -107,7 +107,7 @@ const Hero: React.FC = () => {
                     </div>
 
                     {/* Huge central photo */}
-                    <div className="order-1 lg:order-2 relative rounded-[2rem] sm:rounded-[2.8rem] overflow-hidden bg-pink-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,.6)] min-h-[460px] sm:min-h-[560px] lg:min-h-0 h-full">
+                    <div className="order-1 lg:order-2 relative rounded-[2rem] sm:rounded-[2.8rem] overflow-hidden bg-pink-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,.6)] min-h-[500px] sm:min-h-[560px] lg:min-h-0 h-full">
                         <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-top blur-2xl scale-110 opacity-60" />
                         <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[88%_10%] md:object-[82%_10%] scale-[1.02] md:max-lg:[transform:translateX(-8%)_scale(1.12)] lg:object-[74%_6%] lg:[transform:translateX(-12%)_scale(1.55)] lg:origin-[74%_18%]" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
@@ -116,15 +116,15 @@ const Hero: React.FC = () => {
                             className={`absolute left-4 top-4 w-12 h-12 rounded-full grid place-items-center text-xl shadow-lg transition-transform active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-500/90 text-white hover:scale-105'}`}
                         >♥</button>
                         {/* Glass name badge */}
-                        <div className="lg:hidden absolute left-3 sm:left-5 bottom-16 sm:bottom-20 max-w-[78%] sm:max-w-sm rounded-[1.8rem] bg-white/25 backdrop-blur-xl border border-white/50 px-5 py-4 shadow-[0_20px_50px_-15px_rgba(0,0,0,.45),inset_0_1px_0_rgba(255,255,255,.8)]">
-                            <h1 className="text-3xl sm:text-5xl font-black italic tracking-tight text-white leading-none drop-shadow-[0_2px_10px_rgba(236,44,140,.65)]" style={{fontFamily:"'Segoe Script','Brush Script MT',cursive"}}>
+                        <div className="lg:hidden absolute left-3 right-3 sm:right-auto sm:left-5 bottom-[104px] sm:bottom-20 sm:max-w-sm rounded-[1.6rem] bg-white/25 backdrop-blur-xl border border-white/50 px-4 py-3 sm:px-5 sm:py-4 shadow-[0_20px_50px_-15px_rgba(0,0,0,.45),inset_0_1px_0_rgba(255,255,255,.8)]">
+                            <h1 className="text-[34px] sm:text-5xl whitespace-nowrap font-black italic tracking-tight text-white leading-none drop-shadow-[0_2px_10px_rgba(236,44,140,.65)]" style={{fontFamily:"'Segoe Script','Brush Script MT',cursive"}}>
                                 {userName.split(' ')[0]}<span className="text-pink-400"> </span>{userName.split(' ').slice(1).join(' ') || ''}
                             </h1>
                         </div>
-                        <div className="absolute left-3 sm:left-5 bottom-3 sm:bottom-5 flex flex-wrap gap-2">
-                            <span className="px-3.5 py-1.5 rounded-full bg-pink-500 text-white text-xs font-bold shadow-lg shadow-pink-500/40">&lt;/&gt; Web Developer</span>
-                            <span className="px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur text-gray-800 text-xs font-bold shadow">✎ Designer</span>
-                            <span className="px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur text-gray-800 text-xs font-bold shadow">📍 {userLocation}</span>
+                        <div className="absolute left-3 right-[84px] sm:right-auto sm:left-5 bottom-3 sm:bottom-5 flex flex-wrap gap-1.5 sm:gap-2">
+                            <span className="px-3 py-1.5 rounded-full bg-pink-500 text-white text-[11px] sm:text-xs whitespace-nowrap font-bold shadow-lg shadow-pink-500/40">&lt;/&gt; Web Developer</span>
+                            <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur text-gray-800 text-[11px] sm:text-xs font-bold shadow whitespace-nowrap">✎ Designer</span>
+                            <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur text-gray-800 text-[11px] sm:text-xs font-bold shadow whitespace-nowrap">📍 {userLocation}</span>
                         </div>
                     </div>
 
