@@ -65,6 +65,12 @@ const GermanLearning: React.FC = () => {
                                 ▶ YouTube — Deutsch Learning by Shariar
                             </a>
                             <a
+                                href="/#page/course"
+                                className="flex-1 text-center px-6 py-3 bg-gradient-to-r from-[#7a103f] to-pink-500 text-white font-semibold rounded-full shadow-lg shadow-pink-500/30 hover:scale-[1.02] transition-all duration-300"
+                            >
+                                🎓 Course — Sob Lesson
+                            </a>
+                            <a
                                 href={FACEBOOK_PAGE}
                                 target="_blank"
                                 rel="noopener noreferrer"

@@ -77,6 +77,7 @@ const mergeContentData = (saved: Partial<PortfolioData>, defaults: PortfolioData
         { id: 'skills', navLabel: 'Skills', visible: true },
         { id: 'work', navLabel: 'Work', visible: true },
         { id: 'german', navLabel: 'German', visible: true },
+        { id: 'course', navLabel: 'Course', visible: true },
         { id: 'education', navLabel: 'Education', visible: true },
         { id: 'testimonials', navLabel: 'Testimonials', visible: true },
         { id: 'blog', navLabel: 'Blog', visible: true },
@@ -115,8 +116,8 @@ const mergeContentData = (saved: Partial<PortfolioData>, defaults: PortfolioData
                 .map(sec => FORCE_HIDDEN_SECTIONS.has(sec.id) ? { ...sec, visible: false } : sec);
             defaultSections.forEach(defSec => {
                 if (!mergedSections.some(sec => sec.id === defSec.id)) {
-                    if (defSec.id === 'german') {
-                        const workIdx = mergedSections.findIndex(sec => sec.id === 'work');
+                    if (defSec.id === 'german' || defSec.id === 'course') {
+                        const workIdx = mergedSections.findIndex(sec => sec.id === (defSec.id === 'course' ? 'german' : 'work'));
                         mergedSections.splice(workIdx >= 0 ? workIdx + 1 : mergedSections.length, 0, defSec);
                     } else {
                         mergedSections.push(defSec);

@@ -60,7 +60,7 @@ const Hero: React.FC = () => {
                         </span>
                     </div>
                     <nav className="hidden xl:flex items-center gap-7 text-sm font-semibold text-gray-700 dark:text-gray-200">
-                        {[['About','/#about'],['Skills','/#skills'],['Work','/#work'],['German','/#german'],['Contact','/#contact']].map(([label,href]) => (
+                        {[['About','/#about'],['Skills','/#skills'],['Work','/#work'],['German','/#german'],['Course','/#course'],['Contact','/#contact']].map(([label,href]) => (
                             <a key={label} href={href} className="hover:text-pink-500 transition-colors">{label}</a>
                         ))}
                     </nav>

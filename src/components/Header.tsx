@@ -106,7 +106,7 @@ const Header: React.FC = () => {
         }
     };
 
-    const ESSENTIAL = ['about','skills','work','german','contact'];
+    const ESSENTIAL = ['about','skills','work','german','course','contact'];
     const EXTRA = [
         { id:'resume', label:'Resume' }, { id:'education', label:'Education' },
         { id:'pricing', label:'Pricing' }, { id:'blog', label:'Blog' },
@@ -122,8 +122,8 @@ const Header: React.FC = () => {
         ...(content.customPages || []).filter(page => page.visible && page.showInNav)
             .map(page => ({ id: page.id, label: page.navLabel, path: `/p/${page.slug}` }))
     ];
-    const mainLinks = visibleNavLinks.slice(1, 6);
-    const moreLinks = visibleNavLinks.slice(6);
+    const mainLinks = visibleNavLinks.slice(1, 7);
+    const moreLinks = visibleNavLinks.slice(7);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -304,7 +304,7 @@ const Header: React.FC = () => {
                         <p className="px-1 pb-3 text-[11px] font-black tracking-[0.3em] uppercase text-pink-500">Menu</p>
                         <div className="grid grid-cols-2 gap-3">
                         {visibleNavLinks.map(link => {
-                            const glyphs: Record<string,string> = { hero:'⌂', about:'◎', skills:'✦', work:'▣', german:'DE', contact:'✉', resume:'▤', education:'🎓', pricing:'৳', blog:'✎', faq:'?', process:'↻', resources:'▦', guestbook:'♥' };
+                            const glyphs: Record<string,string> = { hero:'⌂', about:'◎', skills:'✦', work:'▣', german:'DE', course:'🎓', contact:'✉', resume:'▤', education:'🎓', pricing:'৳', blog:'✎', faq:'?', process:'↻', resources:'▦', guestbook:'♥' };
                             return (
                             <a key={link.id}
                                href={link.id === 'hero' ? '/#hero' : link.path.startsWith('/#') ? `/#page/${link.id}` : link.path}
