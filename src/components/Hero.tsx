@@ -39,14 +39,14 @@ const Hero: React.FC = () => {
         ...(socialLinks?.linkedin && socialLinks.linkedin !== '#' ? [{ href: socialLinks.linkedin, icon: <LinkedInIcon />, label: 'LinkedIn' }] : []),
     ];
     return (
-        <section id="hero" className="relative overflow-hidden bg-[#fdf3f7] dark:bg-[#171016] p-2 sm:p-3 font-sans min-h-screen">
+        <section id="hero" className="relative overflow-hidden p-2 sm:p-4 font-sans min-h-screen bg-[linear-gradient(135deg,#ffe4d6_0%,#ffd6e8_28%,#d9d4ff_55%,#bdeee6_82%,#ffe9c9_100%)]">
             <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-pink-300/40 blur-3xl pointer-events-none" aria-hidden="true" />
             <div className="absolute -bottom-40 -right-24 w-96 h-96 rounded-full bg-rose-200/50 blur-3xl pointer-events-none" aria-hidden="true" />
 
             <motion.div
                 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-full max-w-none mx-auto min-h-[calc(100vh-24px)] flex flex-col bg-white dark:bg-[#21161d] rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_30px_80px_-20px_rgba(236,44,140,0.35)] border border-pink-100 dark:border-white/10 p-3 sm:p-5"
+                className="relative w-full max-w-none mx-auto min-h-[calc(100vh-32px)] flex flex-col bg-white/75 backdrop-blur-xl rounded-[2rem] sm:rounded-[2.8rem] shadow-[0_30px_90px_-20px_rgba(147,51,234,0.35),inset_0_1px_0_rgba(255,255,255,0.9)] border border-white/80 p-3 sm:p-5"
             >
                 {/* Top bar — nav merged inside the idol card (mockup style) */}
                 <div className="flex items-center justify-between gap-3 px-2 sm:px-4 py-2">
@@ -112,20 +112,25 @@ const Hero: React.FC = () => {
                     </div>
 
                     {/* Huge central photo */}
-                    <div className="order-1 lg:order-2 relative rounded-[1.6rem] sm:rounded-[2rem] overflow-hidden bg-pink-100 min-h-[460px] sm:min-h-[560px] lg:min-h-0 h-full">
+                    <div className="order-1 lg:order-2 relative rounded-[2rem] sm:rounded-[2.8rem] overflow-hidden bg-pink-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,.6)] min-h-[460px] sm:min-h-[560px] lg:min-h-0 h-full">
                         <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-top blur-2xl scale-110 opacity-60" />
                         <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[88%_10%] md:object-[82%_10%] scale-[1.02] md:max-lg:[transform:translateX(-8%)_scale(1.12)] lg:object-[74%_6%] lg:[transform:translateX(-12%)_scale(1.55)] lg:origin-[74%_18%]" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
                         <button
                             onClick={() => setLiked(v => !v)} aria-label="Like"
-                            className={`absolute left-4 bottom-32 lg:bottom-6 w-12 h-12 rounded-full grid place-items-center text-xl shadow-lg transition-transform active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-500/90 text-white hover:scale-105'}`}
+                            className={`absolute left-4 top-4 w-12 h-12 rounded-full grid place-items-center text-xl shadow-lg transition-transform active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-500/90 text-white hover:scale-105'}`}
                         >♥</button>
                         {/* Glass name badge */}
-                        <div className="lg:hidden absolute left-3 right-3 bottom-3 text-center rounded-3xl bg-[#3d0a24]/70 backdrop-blur-md border border-white/30 px-5 py-4 shadow-xl">
-                            <h1 className="text-3xl sm:text-5xl font-black italic tracking-tight text-white font-space leading-none drop-shadow">
-                                {userName.split(' ')[0]}<span className="text-pink-400 not-italic"> ✕ </span>{userName.split(' ').slice(1).join(' ') || ''}
+                        <div className="absolute left-3 sm:left-5 bottom-16 sm:bottom-20 max-w-[78%] sm:max-w-sm rounded-[1.8rem] bg-white/25 backdrop-blur-xl border border-white/50 px-5 py-4 shadow-[0_20px_50px_-15px_rgba(0,0,0,.45),inset_0_1px_0_rgba(255,255,255,.8)]">
+                            <h1 className="text-3xl sm:text-5xl font-black italic tracking-tight text-white leading-none drop-shadow-[0_2px_10px_rgba(236,44,140,.65)]" style={{fontFamily:"'Segoe Script','Brush Script MT',cursive"}}>
+                                {userName.split(' ')[0]}<span className="text-pink-400"> </span>{userName.split(' ').slice(1).join(' ') || ''}
                             </h1>
-                            <p className="mt-1.5 text-white/90 text-xs sm:text-sm font-semibold tracking-wide">🇩🇪 German A1 Journey · {userLocation}</p>
+                            <p className="mt-1.5 text-white/95 text-xs sm:text-sm font-semibold tracking-wide drop-shadow">🇩🇪 German A1 Journey · {userLocation}</p>
+                        </div>
+                        <div className="absolute left-3 sm:left-5 bottom-3 sm:bottom-5 flex flex-wrap gap-2">
+                            <span className="px-3.5 py-1.5 rounded-full bg-pink-500 text-white text-xs font-bold shadow-lg shadow-pink-500/40">&lt;/&gt; Web Developer</span>
+                            <span className="px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur text-gray-800 text-xs font-bold shadow">✎ Designer</span>
+                            <span className="px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur text-gray-800 text-xs font-bold shadow">📍 {userLocation}</span>
                         </div>
                     </div>
 
@@ -162,11 +167,11 @@ const Hero: React.FC = () => {
                         <span className="px-3 py-1.5 rounded-full border border-pink-200 bg-pink-50 dark:bg-pink-500/10 text-xs font-semibold text-pink-600 dark:text-pink-300">📍 {userLocation}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 sm:col-span-2 lg:col-span-1 lg:flex lg:flex-wrap">
-                        <a href="#contact" className="flex items-center justify-center gap-1 px-4 sm:px-5 py-3 rounded-full whitespace-nowrap bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-[0_14px_34px_-10px_rgba(236,44,140,.65)] transition active:scale-95">
+                        <a href="#contact" className="flex items-center justify-center gap-1 px-4 sm:px-5 py-3 rounded-full whitespace-nowrap bg-[linear-gradient(135deg,#a855f7,#7c3aed)] hover:brightness-110 text-white font-bold text-sm shadow-[0_16px_36px_-10px_rgba(147,51,234,.75),inset_0_2px_3px_rgba(255,255,255,.55)] transition active:scale-95">
                             {t.hero.getInTouch} <ArrowRightIcon />
                         </a>
                         <a href={resumeUrl || undefined} target="_blank" rel="noopener noreferrer"
-                           className={`flex items-center justify-center gap-1 px-4 sm:px-5 py-3 rounded-full whitespace-nowrap border border-gray-200 dark:border-white/15 font-bold text-sm text-gray-700 dark:text-gray-200 hover:border-pink-300 hover:text-pink-500 transition active:scale-95 ${!resumeUrl ? 'opacity-50 pointer-events-none' : ''}`}>
+                           className={`flex items-center justify-center gap-1 px-4 sm:px-5 py-3 rounded-full whitespace-nowrap bg-[linear-gradient(135deg,#2dd4bf,#14b8a6)] text-white font-bold text-sm shadow-[0_16px_36px_-10px_rgba(20,184,166,.7),inset_0_2px_3px_rgba(255,255,255,.55)] hover:brightness-110 transition active:scale-95 ${!resumeUrl ? 'opacity-50 pointer-events-none' : ''}`}>
                             <DownloadIcon /> {t.hero.downloadResume}
                         </a>
                     </div>

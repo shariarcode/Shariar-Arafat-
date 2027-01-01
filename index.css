@@ -347,3 +347,8 @@ html.lenis body {
   content:""; position:absolute; inset:0; pointer-events:none;
   background: linear-gradient(120deg, rgba(236,44,140,.10), transparent 40%, rgba(45,212,191,.10));
 }
+
+/* mockup-pastel: iridescent glass sections like demo mockup */
+body{background:linear-gradient(160deg,#ffe4d6,#ffd6e8 30%,#d9d4ff 58%,#bdeee6 85%) fixed}
+section{border-radius:2.5rem}
+.glass-section,.glass-card{background:rgba(255,255,255,.55)!important;backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -24px rgba(147,51,234,.35),inset 0 1px 0 rgba(255,255,255,.9)}
