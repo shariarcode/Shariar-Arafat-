@@ -3,6 +3,8 @@ import { usePortfolio } from '../context/PortfolioContext';
 import { ArrowRightIcon, DownloadIcon, FacebookIcon, YoutubeIcon, ThreadsIcon, LinkedInIcon, InstagramIcon, GithubIcon } from './Icons';
 import { motion } from 'framer-motion';
 import { heroBurgundy } from '../assets/heroBurgundy';
+import SearchButton from './SearchButton';
+import { MenuIcon } from './Icons';
 
 const Hero: React.FC = () => {
     const { content, t } = usePortfolio();
@@ -37,27 +39,37 @@ const Hero: React.FC = () => {
         ...(socialLinks?.linkedin && socialLinks.linkedin !== '#' ? [{ href: socialLinks.linkedin, icon: <LinkedInIcon />, label: 'LinkedIn' }] : []),
     ];
     return (
-        <section id="hero" className="relative overflow-hidden bg-[#fdf3f7] dark:bg-[#171016] pt-[72px] pb-2 px-2 sm:px-3 font-sans min-h-screen">
+        <section id="hero" className="relative overflow-hidden bg-[#fdf3f7] dark:bg-[#171016] p-2 sm:p-3 font-sans min-h-screen">
             <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-pink-300/40 blur-3xl pointer-events-none" aria-hidden="true" />
             <div className="absolute -bottom-40 -right-24 w-96 h-96 rounded-full bg-rose-200/50 blur-3xl pointer-events-none" aria-hidden="true" />
 
             <motion.div
                 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-full max-w-none mx-auto min-h-[calc(100vh-84px)] flex flex-col bg-white dark:bg-[#21161d] rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_30px_80px_-20px_rgba(236,44,140,0.35)] border border-pink-100 dark:border-white/10 p-3 sm:p-5"
+                className="relative w-full max-w-none mx-auto min-h-[calc(100vh-24px)] flex flex-col bg-white dark:bg-[#21161d] rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_30px_80px_-20px_rgba(236,44,140,0.35)] border border-pink-100 dark:border-white/10 p-3 sm:p-5"
             >
-                {/* Top bar */}
-                <div className="flex items-center justify-between px-2 sm:px-4 py-2">
-                    <div className="flex items-center gap-2 text-gray-400">
-                        <span className="grid grid-cols-2 gap-0.5" aria-hidden="true">
-                            {[0,1,2,3].map(i => <span key={i} className="w-1.5 h-1.5 rounded-[3px] bg-gray-300 dark:bg-gray-600" />)}
-                        </span>
-                        <span className="hidden sm:inline text-[11px] font-bold tracking-widest uppercase">Portfolio</span>
-                    </div>
-                    <span className="block w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-400 ring-offset-2 ring-offset-white dark:ring-offset-[#21161d]"><img src={heroImage} alt={userName} className="w-full h-full object-cover object-[100%_15%] scale-[1.35]" /></span>
+                {/* Top bar — nav merged inside the idol card (mockup style) */}
+                <div className="flex items-center justify-between gap-3 px-2 sm:px-4 py-2">
                     <div className="flex items-center gap-3">
+                        <span className="font-black italic text-2xl tracking-tighter text-pink-500 font-space">SA</span>
+                        <span className="hidden md:flex items-center gap-2 px-3 py-2 rounded-full bg-gray-100 dark:bg-white/10 text-gray-400">
+                            <span className="grid grid-cols-2 gap-0.5" aria-hidden="true">
+                                {[0,1,2,3].map(i => <span key={i} className="w-1.5 h-1.5 rounded-[3px] bg-gray-400" />)}
+                            </span>
+                            <span className="text-[11px] font-bold tracking-widest uppercase">Portfolio</span>
+                        </span>
+                    </div>
+                    <nav className="hidden xl:flex items-center gap-7 text-sm font-semibold text-gray-700 dark:text-gray-200">
+                        {[['About','/#about'],['Skills','/#skills'],['Work','/#work'],['German','/#german'],['Contact','/#contact']].map(([label,href]) => (
+                            <a key={label} href={href} className="hover:text-pink-500 transition-colors">{label}</a>
+                        ))}
+                    </nav>
+                    <span className="hidden lg:block w-12 h-12 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-400 ring-offset-2 ring-offset-white dark:ring-offset-[#21161d]"><img src={heroImage} alt={userName} className="w-full h-full object-cover object-[100%_15%] scale-[1.35]" /></span>
+                    <div className="flex items-center gap-2 sm:gap-3">
+                        <span className="hidden md:block"><SearchButton /></span>
+                        {resumeUrl && <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex px-5 py-2.5 rounded-full bg-pink-500 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-pink-500/30 active:scale-95 transition">{t.nav.resume}</a>}
                         <span className="text-pink-500 text-lg leading-none" aria-hidden="true">★</span>
-                        <span className="font-black italic text-xl tracking-tighter text-gray-900 dark:text-white font-space">SA</span>
+                        <button onClick={() => window.dispatchEvent(new Event('open-portfolio-menu'))} aria-label="Open menu" className="p-2.5 rounded-full text-gray-600 dark:text-gray-200 hover:bg-pink-50 dark:hover:bg-white/10 active:scale-95 transition"><MenuIcon className="w-6 h-6" /></button>
                     </div>
                 </div>
                 <div className="mx-2 sm:mx-4 h-1 rounded-full bg-pink-100 dark:bg-white/10 overflow-hidden">
@@ -65,12 +77,21 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* Main card body */}
-                <div className="mt-3 grid lg:grid-cols-[240px_1fr_72px] gap-3 flex-1">
+                <div className="mt-3 grid lg:grid-cols-[360px_1fr_72px] xl:grid-cols-[400px_1fr_76px] gap-3 flex-1">
                     {/* Left info panel */}
-                    <div className="order-2 lg:order-1 flex lg:flex-col flex-wrap items-center lg:items-start gap-3 px-2 sm:px-4 py-2 lg:py-6">
+                    <div className="order-3 lg:order-1 flex lg:flex-col flex-wrap items-center lg:items-start gap-3 px-2 sm:px-4 py-2 lg:py-6">
                         <div>
                             <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Hello, I'm</p>
-                            <p className="text-5xl font-black text-gray-900 dark:text-white font-space leading-none mt-1">SA</p>
+                            <div className="hidden lg:block mt-8 relative">
+                                <p className="text-[64px] xl:text-[76px] font-black uppercase text-gray-900 dark:text-white font-space leading-[0.9] tracking-tight">{userName.split(' ')[0]}</p>
+                                <p className="relative inline-block mt-1 px-5 py-1 -rotate-2 rounded-[2rem] bg-[#3d0a24] shadow-xl">
+                                    <span className="absolute -top-2 left-2 right-2 h-1.5 rounded-full bg-pink-500 -rotate-2" aria-hidden="true" />
+                                    <span className="text-[52px] xl:text-[64px] font-black italic uppercase text-white font-space leading-none tracking-tight">{userName.split(' ').slice(1).join(' ')}</span>
+                                </p>
+                                <p className="mt-5 text-sm font-bold tracking-[0.35em] uppercase text-gray-700 dark:text-gray-200">German A1 Journey</p>
+                                <p className="mt-1 text-xs tracking-widest text-gray-400">Learning · Creating · Growing</p>
+                            </div>
+                            <p className="lg:hidden text-5xl font-black text-gray-900 dark:text-white font-space leading-none mt-1">SA</p>
                             <p className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-500/10 border border-pink-200 dark:border-pink-500/30 text-pink-600 dark:text-pink-300 text-xs font-semibold">
                                 <span className="w-2 h-2 rounded-full bg-pink-500 animate-pulse" />
                                 {heroAvailableText || t.hero.availableForHire}
@@ -93,14 +114,14 @@ const Hero: React.FC = () => {
                     {/* Huge central photo */}
                     <div className="order-1 lg:order-2 relative rounded-[1.6rem] sm:rounded-[2rem] overflow-hidden bg-pink-100 min-h-[460px] sm:min-h-[560px] lg:min-h-0 h-full">
                         <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-top blur-2xl scale-110 opacity-60" />
-                        <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[82%_10%] scale-[1.02] lg:object-[78%_15%] lg:scale-[1.10] lg:translate-x-[8%]" />
+                        <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[82%_10%] scale-[1.02] lg:object-[74%_6%] lg:scale-[1.55] lg:origin-[74%_18%]" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
                         <button
                             onClick={() => setLiked(v => !v)} aria-label="Like"
-                            className={`absolute left-4 bottom-32 sm:bottom-32 w-12 h-12 rounded-full grid place-items-center text-xl shadow-lg transition-transform active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-500/90 text-white hover:scale-105'}`}
+                            className={`absolute left-4 bottom-32 lg:bottom-6 w-12 h-12 rounded-full grid place-items-center text-xl shadow-lg transition-transform active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-500/90 text-white hover:scale-105'}`}
                         >♥</button>
                         {/* Glass name badge */}
-                        <div className="absolute left-3 right-3 bottom-3 text-center sm:text-left sm:right-auto sm:left-6 sm:bottom-6 rounded-3xl bg-[#3d0a24]/70 backdrop-blur-md border border-white/30 px-5 py-4 shadow-xl">
+                        <div className="lg:hidden absolute left-3 right-3 bottom-3 text-center rounded-3xl bg-[#3d0a24]/70 backdrop-blur-md border border-white/30 px-5 py-4 shadow-xl">
                             <h1 className="text-3xl sm:text-5xl font-black italic tracking-tight text-white font-space leading-none drop-shadow">
                                 {userName.split(' ')[0]}<span className="text-pink-400 not-italic"> ✕ </span>{userName.split(' ').slice(1).join(' ') || ''}
                             </h1>
@@ -109,7 +130,7 @@ const Hero: React.FC = () => {
                     </div>
 
                     {/* Right icon rail */}
-                    <div className="order-3 flex lg:flex-col flex-row flex-wrap justify-center items-center gap-2.5 py-3 lg:py-6">
+                    <div className="order-2 lg:order-3 flex lg:flex-col flex-row flex-wrap justify-center items-center gap-2.5 py-3 lg:py-6">
                         <button onClick={() => setLiked(v => !v)} aria-label="Like" className={`w-11 h-11 rounded-full grid place-items-center shadow transition active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-50 dark:bg-white/10 text-pink-500'}`}>♥</button>
                         {socials.map(s => (
                             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { SunIcon, MoonIcon, MenuIcon, CloseIcon, ChevronDownIcon } from './Icons';
+import { SunIcon, MoonIcon, MenuIcon, CloseIcon, ChevronDownIcon, GithubIcon } from './Icons';
 import { usePortfolio } from '../context/PortfolioContext';
 import SearchButton from './SearchButton';
 
@@ -128,7 +128,7 @@ const Header: React.FC = () => {
     useEffect(() => {
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
-            setIsScrolled(currentScrollY > 10);
+            setIsScrolled(currentScrollY > window.innerHeight * 0.85);
             
             if (currentScrollY > lastScrollY.current && currentScrollY > 85) {
                 // Scroll down: hide header
@@ -155,6 +155,7 @@ const Header: React.FC = () => {
         };
     }, []);
 
+    useEffect(() => { const open = () => setIsMenuOpen(true); window.addEventListener('open-portfolio-menu', open); return () => window.removeEventListener('open-portfolio-menu', open); }, []);
     useEffect(() => {
         document.body.style.overflow = isMenuOpen ? 'hidden' : '';
         return () => { document.body.style.overflow = ''; };
@@ -170,9 +171,9 @@ const Header: React.FC = () => {
             <header 
                 ref={headerRef}
                 className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-                    isScrolled
-                        ? 'bg-white/75 dark:bg-[#0d1116]/65 backdrop-blur-xl py-3 border-b border-gray-200/30 dark:border-white/10 shadow-[0_2px_20px_-10px_rgba(0,0,0,0.1)]'
-                        : 'bg-transparent py-5'
+                    (isScrolled || location.pathname !== '/')
+                        ? 'bg-white/75 dark:bg-[#0d1116]/65 backdrop-blur-xl py-3 border-b border-gray-200/30 dark:border-white/10 shadow-[0_2px_20px_-10px_rgba(0,0,0,0.1)] opacity-100 pointer-events-auto'
+                        : 'bg-transparent py-5 opacity-0 pointer-events-none -translate-y-4'
                 }`}
             >
                 <div className="container mx-auto px-6 lg:px-12">
@@ -291,23 +292,32 @@ const Header: React.FC = () => {
             />
 
             {/* Mobile Menu Drawer */}
-            <div className={`fixed top-0 right-0 h-full w-4/5 max-w-xs z-[201] transform transition-transform duration-500 ease-in-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
-                <div className="h-full bg-white dark:bg-dark-bg shadow-[-10px_0_30px_rgba(0,0,0,0.1)] flex flex-col">
+            <div className={`fixed top-0 right-0 h-full w-[92vw] max-w-sm z-[201] transform transition-transform duration-500 ease-in-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+                <div className="h-full bg-[#fdf3f7]/95 dark:bg-dark-bg backdrop-blur-xl shadow-[-10px_0_30px_rgba(0,0,0,0.1)] flex flex-col rounded-l-[2rem] border-l border-pink-100">
                     <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-800">
                         <span className="font-black text-2xl text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">{initials}</span>
                         <button onClick={closeMenu} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
                             <CloseIcon className="w-6 h-6" />
                         </button>
                     </div>
-                    <div className="flex flex-col p-6 space-y-2 flex-1 overflow-y-auto">
-                        {visibleNavLinks.map(link => (
+                    <div className="p-5 flex-1 overflow-y-auto">
+                        <p className="px-1 pb-3 text-[11px] font-black tracking-[0.3em] uppercase text-pink-500">Menu</p>
+                        <div className="grid grid-cols-2 gap-3">
+                        {visibleNavLinks.map(link => {
+                            const glyphs: Record<string,string> = { hero:'⌂', about:'◎', skills:'✦', work:'▣', german:'DE', contact:'✉', resume:'▤', education:'🎓', pricing:'৳', blog:'✎', faq:'?', process:'↻', resources:'▦', guestbook:'♥' };
+                            return (
                             <a key={link.id}
                                href={link.id === 'hero' ? '/#hero' : link.path.startsWith('/#') ? `/#page/${link.id}` : link.path}
                                onClick={closeMenu}
-                               className="text-lg py-3 block w-full border-b border-gray-50 dark:border-gray-800/50 font-medium text-gray-700 dark:text-gray-200 hover:text-pink-500 transition-colors">
-                                {link.label}
+                               className="group rounded-[1.4rem] bg-white/70 dark:bg-white/5 backdrop-blur-md border border-pink-100 dark:border-white/10 shadow-[0_10px_30px_-12px_rgba(236,44,140,0.35)] p-3.5 flex flex-col gap-2.5 hover:border-pink-300 hover:-translate-y-0.5 transition-all active:scale-95">
+                                <span className="w-11 h-11 rounded-full grid place-items-center bg-gradient-to-br from-pink-500 to-[#7a103f] text-white text-base font-black shadow-lg shadow-pink-500/30 [&>svg]:w-5 [&>svg]:h-5">
+                                    {link.id === 'github' ? <GithubIcon /> : (glyphs[link.id] || '★')}
+                                </span>
+                                <span className="flex items-center justify-between font-bold text-gray-800 dark:text-gray-100 group-hover:text-pink-600 transition-colors">{link.label}<span className="text-pink-400">→</span></span>
                             </a>
-                        ))}
+                            );
+                        })}
+                        </div>
                         <div className="pt-8 flex justify-center">
                             <SearchButton />
                         </div>
