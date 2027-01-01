@@ -39,12 +39,12 @@ const Resume: React.FC = () => {
                                 Key Skills
                             </h3>
                             <div className="flex flex-wrap gap-2">
-                                {skillsData?.slice(0, 8).map((skill, index) => (
+                                {Array.from(new Set((skillsData || []).flatMap(skill => skill.technologies?.length ? skill.technologies : [skill.name]))).slice(0, 8).map((skillName, index) => (
                                     <span 
                                         key={index}
                                         className="px-3 py-1 bg-white dark:bg-gray-800 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700"
                                     >
-                                        {skill.name}
+                                        {skillName}
                                     </span>
                                 ))}
                             </div>

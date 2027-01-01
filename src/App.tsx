@@ -36,10 +36,10 @@ const Stats = lazy(() => import('./components/Stats'));
 const Testimonials = lazy(() => import('./components/Testimonials'));
 const GithubActivity = lazy(() => import('./components/GithubActivity'));
 const CustomCursor = lazy(() => import('./components/CustomCursor'));
-const CursorAnalysisOverlay = lazy(() => import('./components/CursorAnalysisOverlay'));
 const Resume = lazy(() => import('./components/Resume'));
 const Guestbook = lazy(() => import('./components/Guestbook'));
 const AnalyticsDashboard = lazy(() => import('./components/AnalyticsDashboard'));
+const GermanLearning = lazy(() => import('./components/GermanLearning'));
 const NewsletterModal = lazy(() => import('./components/NewsletterModal'));
 const CustomPageRenderer = lazy(() => import('./components/CustomPageRenderer'));
 import { ArrowUpIcon } from './components/Icons';
@@ -207,6 +207,7 @@ const AppInner: React.FC = () => {
         guestbook: Guestbook,
         contact: Contact,
         analytics: AnalyticsDashboard,
+        german: GermanLearning,
         education: Education,
         process: Process,
         faq: FAQ,
@@ -243,7 +244,6 @@ const AppInner: React.FC = () => {
             <CommandPalette />
             <Suspense fallback={null}>
                 <CustomCursor />
-                <CursorAnalysisOverlay />
             </Suspense>
             <Header />
             

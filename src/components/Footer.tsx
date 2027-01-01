@@ -107,7 +107,7 @@ const Footer: React.FC<{ onAdminClick: () => void }> = ({ onAdminClick }) => {
 
                 {/* Bottom bar */}
                 <div className="pt-8 border-t border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
-                    <p>© {new Date().getFullYear()} <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary font-semibold">{userName}</span>. All rights reserved.</p>
+                    <p>©{' '}{new Date().getFullYear()}{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary font-semibold">{userName}</span>. All rights reserved.</p>
                     <button
                         onClick={onAdminClick}
                         className="text-xs text-gray-400 hover:text-primary dark:hover:text-primary-light underline bg-transparent border-none cursor-pointer transition-colors"

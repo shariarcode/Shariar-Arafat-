@@ -36,14 +36,14 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
             icon: React.createElement(CodeIcon),
             iconName: "CodeIcon",
             description: "Building responsive and functional websites using foundational web technologies.",
-            technologies: ["HTML", "CSS (Basic)", "WordPress"],
+            technologies: ["HTML", "CSS (Basic)", "JavaScript (Basic)", "WordPress"],
         },
         {
             name: "Graphic Design",
             icon: React.createElement(DesignIcon),
             iconName: "DesignIcon",
             description: "Creating visual content and user interface elements using design software.",
-            technologies: ["Photoshop"],
+            technologies: ["Photoshop", "Illustrator"],
         },
     ],
     projectsData: [
@@ -59,32 +59,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
             liveUrl: "#"
         }
     ],
-    testimonials: [
-        {
-            name: "Sarah Jenkins",
-            role: "Product Manager",
-            company: "TechNova",
-            image: "https://i.pravatar.cc/150?img=47",
-            content: "Shariar delivered exceptional quality on our project. Not only did he write clean, maintainable code, but he also provided great design insights that completely transformed our user experience.",
-            rating: 5
-        },
-        {
-            name: "David Chen",
-            role: "Startup Founder",
-            company: "Innovate Labs",
-            image: "https://i.pravatar.cc/150?img=11",
-            content: "Working with Shariar was seamless. He communicates clearly, hits deadlines, and balances clean engineering with polished UI decisions.",
-            rating: 5
-        },
-        {
-            name: "Emily Rodriguez",
-            role: "Creative Director",
-            company: "Studio Eight",
-            image: "https://i.pravatar.cc/150?img=5",
-            content: "He translated rough wireframes into a polished, responsive application with excellent performance and attention to detail.",
-            rating: 5
-        }
-    ],
+    testimonials: [],
     timeline: [
         {
             year: "2021",
@@ -240,12 +215,9 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         showLanguages: true
     },
     customPages: [],
-    stats: [
-        { endValue: 3, label: "Years of Experience", suffix: "+" },
-        { endValue: 15, label: "Projects Completed", suffix: "+" },
-        { endValue: 10, label: "Happy Clients", suffix: "+" },
-        { endValue: 12, label: "Tech Mastered", suffix: "+" }
-    ],
+    // Stats shown on the site are derived from real content in Stats.tsx;
+    // no inflated project/client claims.
+    stats: [],
     education: [
         {
             degree: "Higher Secondary Certificate (HSC)",

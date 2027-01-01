@@ -91,26 +91,6 @@ const SkillCard: React.FC<{ skill: any }> = ({ skill }) => {
                 ))}
             </div>
 
-            {/* Dynamic proficiency bar */}
-            <div className="mt-6 relative z-10" style={{ transform: 'translateZ(15px)' }}>
-                <div className="flex justify-between items-center mb-1.5">
-                    <span className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">Proficiency</span>
-                    <span className="text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
-                        {skill.proficiency || 85}%
-                    </span>
-                </div>
-                <div className="w-full bg-gray-200/80 dark:bg-gray-700/60 rounded-full h-1.5 overflow-hidden">
-                    <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.proficiency || 85}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.5, ease: 'easeOut', delay: 0.2 }}
-                        className="bg-gradient-to-r from-primary via-purple-500 to-secondary h-full rounded-full relative"
-                    >
-                        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-white rounded-full shadow-md shadow-primary/50" />
-                    </motion.div>
-                </div>
-            </div>
         </div>
     );
 };
@@ -308,17 +288,7 @@ const Skills: React.FC = () => {
                                     <div className="flex-1">
                                         <div className="flex justify-between mb-1.5">
                                             <span className="text-sm font-bold text-gray-850 dark:text-gray-250">{sk.name}</span>
-                                            <span className="text-xs font-bold text-primary">{sk.proficiency || 80}%</span>
-                                        </div>
-                                        <div className="w-full bg-gray-250 dark:bg-gray-750 rounded-full h-1.5">
-                                            <motion.div
-                                                initial={{ width: 0 }}
-                                                whileInView={{ width: `${sk.proficiency || 80}%` }}
-                                                viewport={{ once: true }}
-                                                transition={{ duration: 1.2, delay: i * 0.08 }}
-                                                className="h-full bg-gradient-to-r from-primary to-secondary rounded-full"
-                                            />
-                                        </div>
+                                                                                    </div>
                                     </div>
                                 </div>
                             ))}

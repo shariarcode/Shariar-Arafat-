@@ -46,6 +46,25 @@ const mergeProjectServices = (savedServices: any[], defaultServices: ProjectServ
     return result;
 }
 
+
+// Sections whose content is already shown inside About (experience/education/
+// skills/services), plus fake-data sections. Force-hidden even if saved
+// (Supabase) content enables them, so the page never shows duplicates.
+const FORCE_HIDDEN_SECTIONS = new Set(['expertise', 'services', 'timeline', 'analytics', 'testimonials']);
+
+// Repair known glued-word spacing defects in saved text.
+const fixSpacing = (text: string): string => text
+    .replace(/abroadto\b/gi, 'abroad to')
+    .replace(/gainhigher\b/gi, 'gain higher')
+    .replace(/educationand\b/gi, 'education and')
+    .replace(/andglobal\b/gi, 'and global')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
+// "JAVA(basic)" in saved skills means JavaScript, not Java.
+const fixTechName = (tech: string): string =>
+    /^java\s*\(basic\)$/i.test(tech.trim()) ? 'JavaScript (Basic)' : tech;
+
 const mergeContentData = (saved: Partial<PortfolioData>, defaults: PortfolioData): PortfolioData => {
     const s = saved || {};
     
@@ -57,6 +76,7 @@ const mergeContentData = (saved: Partial<PortfolioData>, defaults: PortfolioData
         { id: 'process', navLabel: 'Process', visible: true },
         { id: 'skills', navLabel: 'Skills', visible: true },
         { id: 'work', navLabel: 'Work', visible: true },
+        { id: 'german', navLabel: 'German', visible: true },
         { id: 'education', navLabel: 'Education', visible: true },
         { id: 'testimonials', navLabel: 'Testimonials', visible: true },
         { id: 'blog', navLabel: 'Blog', visible: true },
@@ -84,15 +104,23 @@ const mergeContentData = (saved: Partial<PortfolioData>, defaults: PortfolioData
         resumeUrl: s.resumeUrl !== undefined ? s.resumeUrl : defaults.resumeUrl,
         sectionTitles: { ...defaults.sectionTitles, ...(s.sectionTitles || {}) },
         navLinks: { ...defaults.navLinks, ...(s.navLinks || {}) },
-        careerObjective: s.careerObjective || defaults.careerObjective,
+        careerObjective: fixSpacing(s.careerObjective || defaults.careerObjective),
         contactInfo: { ...defaults.contactInfo, ...(s.contactInfo || {}) },
         socialLinks: { ...defaults.socialLinks, ...(s.socialLinks || {}) },
         sections: (() => {
             const savedSections = Array.isArray(s.sections) ? s.sections : defaultSections;
-            const mergedSections = [...savedSections];
+            const seen = new Set<string>();
+            const mergedSections = savedSections
+                .filter(sec => sec && sec.id && !seen.has(sec.id) && seen.add(sec.id))
+                .map(sec => FORCE_HIDDEN_SECTIONS.has(sec.id) ? { ...sec, visible: false } : sec);
             defaultSections.forEach(defSec => {
                 if (!mergedSections.some(sec => sec.id === defSec.id)) {
-                    mergedSections.push(defSec);
+                    if (defSec.id === 'german') {
+                        const workIdx = mergedSections.findIndex(sec => sec.id === 'work');
+                        mergedSections.splice(workIdx >= 0 ? workIdx + 1 : mergedSections.length, 0, defSec);
+                    } else {
+                        mergedSections.push(defSec);
+                    }
                 }
             });
             return mergedSections;
@@ -123,7 +151,7 @@ const mergeContentData = (saved: Partial<PortfolioData>, defaults: PortfolioData
                         icon: defaultSkill.icon,
                         iconName: savedSkill.iconName || defaultSkill.iconName,
                         description: savedSkill.description || defaultSkill.description,
-                        technologies: savedSkill.technologies || defaultSkill.technologies,
+                        technologies: (savedSkill.technologies || defaultSkill.technologies).map(fixTechName),
                         proficiency: savedSkill.proficiency !== undefined ? savedSkill.proficiency : defaultSkill.proficiency || 85,
                     };
                 }).filter(isValidSkill) as Skill[])

@@ -51,7 +51,15 @@ const StatItem: React.FC<{ endValue: number; label: string; suffix?: string }> =
 
 const Stats: React.FC<StatsProps> = () => {
     const { content } = usePortfolio();
-    const stats = content.stats || [];
+    // Honest stats only: derived from actual content on the page.
+    // Saved/inflated claims (e.g. "16+ projects", "21+ happy clients")
+    // are intentionally not shown.
+    const stats = [
+        { endValue: content.projectsData?.length || 0, label: 'Featured Projects', suffix: '' },
+        { endValue: content.skillsData?.length || 0, label: 'Skill Areas', suffix: '' },
+        { endValue: content.certifications?.length || 0, label: 'Certifications', suffix: '' },
+        { endValue: content.blogPosts?.length || 0, label: 'Articles', suffix: '' },
+    ].filter(stat => stat.endValue > 0);
 
     if (stats.length === 0) return null;
 
