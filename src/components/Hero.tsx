@@ -64,11 +64,11 @@ const Hero: React.FC = () => {
                             <a key={label} href={href} className="hover:text-pink-500 transition-colors">{label}</a>
                         ))}
                     </nav>
-                    <span className="hidden lg:block w-12 h-12 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-400 ring-offset-2 ring-offset-white dark:ring-offset-[#21161d]"><img src={heroImage} alt={userName} className="w-full h-full object-cover object-[68%_20%] [transform:translateX(-16%)_scale(1.45)]" /></span>
+                    <span className="block w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-400 ring-offset-2 ring-offset-white dark:ring-offset-[#21161d]"><img src={heroImage} alt={userName} className="w-full h-full object-cover object-[68%_20%] [transform:translateX(-16%)_scale(1.45)]" /></span>
                     <div className="flex items-center gap-2 sm:gap-3">
                         <span className="hidden md:block"><SearchButton /></span>
                         {resumeUrl && <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex px-5 py-2.5 rounded-full bg-pink-500 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-pink-500/30 active:scale-95 transition">{t.nav.resume}</a>}
-                        <span className="text-pink-500 text-lg leading-none" aria-hidden="true">★</span>
+                        <span className="hidden sm:grid w-9 h-9 place-items-center text-gray-700" aria-hidden="true">▤</span><span className="hidden sm:grid w-9 h-9 place-items-center text-gray-700" aria-hidden="true">◉</span><span className="text-pink-500 text-xl leading-none" aria-hidden="true">★</span><span className="hidden sm:block text-gray-800 font-black" aria-hidden="true">➔</span><span className="font-black italic text-2xl tracking-tighter text-gray-900" aria-hidden="true">SA</span>
                         <button onClick={() => window.dispatchEvent(new Event('open-portfolio-menu'))} aria-label="Open menu" className="p-2.5 rounded-full text-gray-600 dark:text-gray-200 hover:bg-pink-50 dark:hover:bg-white/10 active:scale-95 transition"><MenuIcon className="w-6 h-6" /></button>
                     </div>
                 </div>
@@ -81,7 +81,7 @@ const Hero: React.FC = () => {
                     {/* Left info panel */}
                     <div className="order-3 lg:order-1 flex flex-col items-stretch lg:items-start gap-4 lg:gap-3 px-3 sm:px-5 lg:px-4 pt-4 pb-1 lg:py-6">
                         <div className="flex lg:block items-center justify-between gap-3">
-                            <p className="hidden lg:block text-[11px] font-bold tracking-widest uppercase text-gray-400">Hello, I'm</p>
+                            <div className="hidden lg:flex flex-col items-start gap-2"><span className="px-3 py-1 rounded-full border border-gray-300 text-[10px] font-bold uppercase tracking-widest text-gray-500">Full Name</span><span className="px-4 py-2 rounded-full bg-white/70 backdrop-blur border border-white shadow font-bold text-gray-800">{userName}</span><span className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Portfolio</span></div><p className="hidden lg:block text-[11px] font-bold tracking-widest uppercase text-gray-400">Hello, I'm</p>
                             <div className="hidden lg:block mt-8 relative">
                                 <p className="text-[54px] xl:text-[68px] font-black uppercase text-gray-900 dark:text-white font-space leading-[0.9] tracking-tight">{userName.split(' ')[0]}</p>
                                 <p className="relative inline-block mt-1 px-5 py-1 -rotate-2 rounded-[2rem] bg-[#3d0a24] shadow-xl">

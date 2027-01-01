@@ -41,14 +41,6 @@ const GermanLearning: React.FC = () => {
                         </div>
 
                         <div className="flex flex-col sm:flex-row items-center gap-6 mb-8 relative z-10">
-                            <div className="relative w-28 h-28 shrink-0" aria-label="A1 in progress">
-                                <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
-                                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(236,44,140,.15)" strokeWidth="10" />
-                                    <circle cx="50" cy="50" r="42" fill="none" stroke="url(#germanGrad)" strokeWidth="10" strokeLinecap="round" strokeDasharray="264" strokeDashoffset="150" />
-                                    <defs><linearGradient id="germanGrad"><stop offset="0%" stopColor="#ec2c8c" /><stop offset="100%" stopColor="#2dd4bf" /></linearGradient></defs>
-                                </svg>
-                                <span className="absolute inset-0 grid place-items-center font-black text-pink-500">A1</span>
-                            </div>
                             <ul className="flex-1 w-full space-y-2 text-sm text-gray-600">
                                 {['Daily lesson videos','Daily quizzes','Visa / Ausbildung updates'].map(item => (
                                     <li key={item} className="glass-chip rounded-full px-4 py-2 flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-gradient-to-br from-pink-500 to-teal-400 text-white grid place-items-center text-[11px]">✓</span>{item}</li>

@@ -41,6 +41,7 @@ const Guestbook = lazy(() => import('./components/Guestbook'));
 const AnalyticsDashboard = lazy(() => import('./components/AnalyticsDashboard'));
 const GermanLearning = lazy(() => import('./components/GermanLearning'));
 const Course = lazy(() => import('./components/Course'));
+const MockupDashboard = lazy(() => import('./components/MockupDashboard'));
 const NewsletterModal = lazy(() => import('./components/NewsletterModal'));
 const CustomPageRenderer = lazy(() => import('./components/CustomPageRenderer'));
 import { ArrowUpIcon } from './components/Icons';
@@ -225,6 +226,7 @@ const AppInner: React.FC = () => {
         analytics: AnalyticsDashboard,
         german: GermanLearning,
         course: Course,
+        dashboard: MockupDashboard,
         education: Education,
         process: Process,
         faq: FAQ,
@@ -245,7 +247,7 @@ const AppInner: React.FC = () => {
     } else {
         mainContent = (
             <main className="relative z-10">
-                {['hero','about','skills','work','german','course','contact'].map(id => {
+                {['hero','dashboard','about','skills','work','german','course','contact'].map(id => {
                     const Component = SECTION_COMPONENTS[id];
                     return Component ? <Component key={id} /> : null;
                 })}
