@@ -307,3 +307,25 @@ html.lenis body {
 #skills [class*="rounded"], #work [class*="rounded-3xl"], #about [class*="rounded-3xl"] {
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
+
+/* ── Contrast fix: dark text on pastel/glass sections ── */
+.section-heading {
+  background-image: linear-gradient(135deg, #4a0e2e 0%, #7a103f 55%, #2d1220 100%);
+}
+#about, #skills, #education, #blog, #faq, #pricing, #contact,
+#resume, #process, #resources, #guestbook, #github, #german, #stats,
+.glass-section {
+  color: #3d2432;
+}
+:is(#about,#skills,#education,#blog,#faq,#pricing,#contact,#resume,#process,#resources,#guestbook,#github,#german,#stats,.glass-section) :is(h2,h3,h4) {
+  color: #3b0a24;
+}
+:is(#about,#skills,#education,#blog,#faq,#pricing,#contact,#resume,#process,#resources,#guestbook,#github,#german,#stats,.glass-section) .text-white:not(a):not(button):not(input):not(textarea):not(select) {
+  color: #2d1220 !important;
+}
+:is(#about,#skills,#education,#blog,#faq,#pricing,#contact,#resume,#process,#resources,#guestbook,#github,#german,#stats,.glass-section) :is(.text-gray-300,.text-gray-400,.text-gray-450,.text-gray-500,.text-slate-300,.text-slate-400) {
+  color: #5b4351 !important;
+}
+:is(#about,#skills,#education,#blog,#faq,#pricing,#contact,#resume,#process,#resources,#guestbook,#github,#german,#stats,.glass-section) :is(input,textarea,select) {
+  color: #2d1220;
+}

@@ -93,14 +93,14 @@ const Hero: React.FC = () => {
                     {/* Huge central photo */}
                     <div className="order-1 lg:order-2 relative rounded-[1.6rem] sm:rounded-[2rem] overflow-hidden bg-pink-100 min-h-[460px] sm:min-h-[560px] lg:min-h-0 h-full">
                         <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-top blur-2xl scale-110 opacity-60" />
-                        <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[88%_12%] scale-[1.05] lg:object-[78%_15%] lg:scale-[1.10] lg:translate-x-[8%]" />
+                        <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[82%_10%] scale-[1.02] lg:object-[78%_15%] lg:scale-[1.10] lg:translate-x-[8%]" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
                         <button
                             onClick={() => setLiked(v => !v)} aria-label="Like"
-                            className={`absolute left-4 bottom-28 sm:bottom-32 w-12 h-12 rounded-full grid place-items-center text-xl shadow-lg transition-transform active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-500/90 text-white hover:scale-105'}`}
+                            className={`absolute left-4 bottom-32 sm:bottom-32 w-12 h-12 rounded-full grid place-items-center text-xl shadow-lg transition-transform active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-500/90 text-white hover:scale-105'}`}
                         >♥</button>
                         {/* Glass name badge */}
-                        <div className="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 rounded-3xl bg-white/25 backdrop-blur-md border border-white/40 px-5 py-4 shadow-xl">
+                        <div className="absolute left-3 right-3 bottom-3 text-center sm:text-left sm:right-auto sm:left-6 sm:bottom-6 rounded-3xl bg-[#3d0a24]/70 backdrop-blur-md border border-white/30 px-5 py-4 shadow-xl">
                             <h1 className="text-3xl sm:text-5xl font-black italic tracking-tight text-white font-space leading-none drop-shadow">
                                 {userName.split(' ')[0]}<span className="text-pink-400 not-italic"> ✕ </span>{userName.split(' ').slice(1).join(' ') || ''}
                             </h1>
