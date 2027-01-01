@@ -1,18 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import FadeIn from './FadeIn';
+import { COURSE_LESSONS } from '../data/courseLessons';
 
 const FACEBOOK_PAGE = 'https://www.facebook.com/DeutschLearningByShariar/';
 const YOUTUBE_CHANNEL = 'https://www.youtube.com/@DeutschLearningByShariar';
 
-const LESSONS = [
-  { n: 1, title: 'German Alphabet', topic: 'Alphabet A–Z, Ä Ö Ü ß ar special sound', url: 'https://youtu.be/JSHEsAGH7fU', tag: 'Start here' },
-  { n: 2, title: 'Greetings', topic: 'Hallo, Guten Morgen, Danke, Tschüss', url: 'https://youtu.be/W0ERhdq6-MI', tag: 'Daily use' },
-  { n: 3, title: 'Nijer Porichoy', topic: 'Ich heiße… nijer naam bola', url: 'https://youtu.be/ux5rE0DhKeo', tag: 'Intro' },
-  { n: 4, title: 'Numbers 0–10', topic: 'null theke zehn porjonto counting', url: 'https://youtu.be/X8-wD4AT9S8', tag: 'Numbers' },
-  { n: 5, title: 'Numbers 11–20', topic: 'elf theke zwanzig porjonto counting', url: 'https://youtu.be/kBYOBBjkWuE', tag: 'Numbers' },
-  { n: 6, title: 'sein — ich bin / du bist', topic: 'ich bin, du bist, er/sie ist', url: 'https://youtu.be/hZ9V9h5xG20', tag: 'Grammar' },
-  { n: 7, title: 'haben — ich habe / du hast', topic: 'ich habe, du hast, er/sie hat', url: 'https://youtu.be/HxA7EVCOJWU', tag: 'Grammar' },
-];
+const LESSONS = COURSE_LESSONS;
 
 const SCHEDULE = [
   { time: '11:00', label: 'Lesson 1', icon: '▶' },
