@@ -33,7 +33,7 @@ const Work: React.FC = () => {
     if (!filteredProjects || filteredProjects.length === 0) return null;
 
     return (
-        <section id="work" className="relative py-24 bg-[#0d1116] text-white scroll-mt-20 overflow-hidden border-y border-white/10 grid-bg">
+        <section id="work" className="relative py-24 glass-section scroll-mt-20 overflow-hidden">
             {/* Ambient Lighting & Particles */}
             <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[140px] pointer-events-none" />
             <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-[120px] pointer-events-none" />

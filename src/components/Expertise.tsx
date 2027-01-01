@@ -26,7 +26,7 @@ const Expertise: React.FC = () => {
     const allSkills = skillsData || [];
 
     return (
-        <section id="expertise" className="py-24 bg-[#0d1116] relative overflow-hidden border-y border-white/10 scroll-mt-20">
+        <section id="expertise" className="py-24 glass-section relative overflow-hidden scroll-mt-20">
             {/* Ambient subtle glow */}
             <div className="absolute top-10 right-10 w-96 h-96 bg-primary/5 rounded-full blur-[140px] pointer-events-none" />
             <div className="absolute bottom-10 left-10 w-72 h-72 bg-secondary/5 rounded-full blur-[100px] pointer-events-none" />

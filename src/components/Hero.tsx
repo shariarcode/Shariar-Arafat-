@@ -81,7 +81,7 @@ const Hero: React.FC = () => {
                     {/* Left info panel */}
                     <div className="order-3 lg:order-1 flex flex-col items-stretch lg:items-start gap-4 lg:gap-3 px-3 sm:px-5 lg:px-4 pt-4 pb-1 lg:py-6">
                         <div className="flex lg:block items-center justify-between gap-3">
-                            <div className="hidden lg:flex flex-col items-start gap-2"><span className="px-3 py-1 rounded-full border border-gray-300 text-[10px] font-bold uppercase tracking-widest text-gray-500">Full Name</span><span className="px-4 py-2 rounded-full bg-white/70 backdrop-blur border border-white shadow font-bold text-gray-800">{userName}</span><span className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Portfolio</span></div><p className="hidden lg:block text-[11px] font-bold tracking-widest uppercase text-gray-400">Hello, I'm</p>
+                            <p className="hidden lg:block text-[11px] font-bold tracking-widest uppercase text-gray-400">Hello, I'm</p>
                             <div className="hidden lg:block mt-8 relative">
                                 <p className="text-[54px] xl:text-[68px] font-black uppercase text-gray-900 dark:text-white font-space leading-[0.9] tracking-tight">{userName.split(' ')[0]}</p>
                                 <p className="relative inline-block mt-1 px-5 py-1 -rotate-2 rounded-[2rem] bg-[#3d0a24] shadow-xl">
@@ -104,11 +104,6 @@ const Hero: React.FC = () => {
                             </p>
                             <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-none lg:max-w-[220px]">{heroSubheading}</p>
                         </div>
-                        <div className="lg:mt-auto flex flex-wrap lg:flex-col items-start gap-2">
-                            {(heroRoles || []).map(role => (
-                                <span key={role} className="px-3.5 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/15 text-xs font-semibold text-gray-600 dark:text-gray-300">{role}</span>
-                            ))}
-                        </div>
                     </div>
 
                     {/* Huge central photo */}
@@ -121,11 +116,10 @@ const Hero: React.FC = () => {
                             className={`absolute left-4 top-4 w-12 h-12 rounded-full grid place-items-center text-xl shadow-lg transition-transform active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-500/90 text-white hover:scale-105'}`}
                         >♥</button>
                         {/* Glass name badge */}
-                        <div className="absolute left-3 sm:left-5 bottom-16 sm:bottom-20 max-w-[78%] sm:max-w-sm rounded-[1.8rem] bg-white/25 backdrop-blur-xl border border-white/50 px-5 py-4 shadow-[0_20px_50px_-15px_rgba(0,0,0,.45),inset_0_1px_0_rgba(255,255,255,.8)]">
+                        <div className="lg:hidden absolute left-3 sm:left-5 bottom-16 sm:bottom-20 max-w-[78%] sm:max-w-sm rounded-[1.8rem] bg-white/25 backdrop-blur-xl border border-white/50 px-5 py-4 shadow-[0_20px_50px_-15px_rgba(0,0,0,.45),inset_0_1px_0_rgba(255,255,255,.8)]">
                             <h1 className="text-3xl sm:text-5xl font-black italic tracking-tight text-white leading-none drop-shadow-[0_2px_10px_rgba(236,44,140,.65)]" style={{fontFamily:"'Segoe Script','Brush Script MT',cursive"}}>
                                 {userName.split(' ')[0]}<span className="text-pink-400"> </span>{userName.split(' ').slice(1).join(' ') || ''}
                             </h1>
-                            <p className="mt-1.5 text-white/95 text-xs sm:text-sm font-semibold tracking-wide drop-shadow">🇩🇪 German A1 Journey · {userLocation}</p>
                         </div>
                         <div className="absolute left-3 sm:left-5 bottom-3 sm:bottom-5 flex flex-wrap gap-2">
                             <span className="px-3.5 py-1.5 rounded-full bg-pink-500 text-white text-xs font-bold shadow-lg shadow-pink-500/40">&lt;/&gt; Web Developer</span>
@@ -148,23 +142,17 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* Bottom strip */}
-                <div className="mt-2 lg:mt-3 grid gap-4 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_auto] items-center px-3 sm:px-5 lg:px-4 py-4 lg:py-3 lg:pr-24 border-t border-pink-100/80 dark:border-white/10 lg:border-t-0">
+                <div className="mt-2 lg:mt-3 grid gap-4 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_auto] lg:justify-between items-center px-3 sm:px-5 lg:px-4 py-4 lg:py-3 lg:pr-24 border-t border-pink-100/80 dark:border-white/10 lg:border-t-0">
                     <div className="flex items-center gap-3">
                         <span className="block w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-300"><img src={heroImage} alt="" className="w-full h-full object-cover object-[68%_20%] [transform:translateX(-16%)_scale(1.45)]" /></span>
                         <div>
                             <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Media</p>
-                            <p className="font-bold text-gray-800 dark:text-gray-100 text-sm">{userName}</p>
                             <div className="flex flex-nowrap gap-1.5 sm:gap-2 mt-2">
                                 {socials.map(s => (
                                     <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full grid place-items-center bg-pink-50 dark:bg-white/10 text-pink-600 dark:text-pink-300 border border-pink-100 hover:bg-pink-500 hover:text-white transition [&>svg]:w-[18px] [&>svg]:h-[18px]">{s.icon}</a>
                                 ))}
                             </div>
                         </div>
-                    </div>
-                    <div className="hidden lg:flex flex-wrap items-center gap-2 sm:justify-center">
-                        <span className="px-3 py-1.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-bold">Web Developer</span>
-                        <span className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/15 text-xs font-semibold text-gray-600 dark:text-gray-300">Designer</span>
-                        <span className="px-3 py-1.5 rounded-full border border-pink-200 bg-pink-50 dark:bg-pink-500/10 text-xs font-semibold text-pink-600 dark:text-pink-300">📍 {userLocation}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 sm:col-span-2 lg:col-span-1 lg:flex lg:flex-wrap">
                         <a href="#contact" className="flex items-center justify-center gap-1 px-4 sm:px-5 py-3 rounded-full whitespace-nowrap bg-[linear-gradient(135deg,#a855f7,#7c3aed)] hover:brightness-110 text-white font-bold text-sm shadow-[0_16px_36px_-10px_rgba(147,51,234,.75),inset_0_2px_3px_rgba(255,255,255,.55)] transition active:scale-95">

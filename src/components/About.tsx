@@ -138,7 +138,7 @@ const About: React.FC = () => {
     const skillChips = Array.from(new Set(allSkills.flatMap(s => [s.name, ...s.technologies])));
 
     return (
-        <section id="about" className="py-28 bg-[#0d1116] relative overflow-hidden border-y border-white/10 scroll-mt-20">
+        <section id="about" className="py-28 glass-section relative overflow-hidden scroll-mt-20">
             {/* Subtle glow background */}
             <div className="absolute top-1/2 left-0 -translate-y-1/2 w-80 h-80 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
             <div className="absolute bottom-10 right-0 w-80 h-80 bg-secondary/5 rounded-full blur-[120px] pointer-events-none" />

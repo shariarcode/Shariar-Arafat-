@@ -294,7 +294,7 @@ html.lenis body {
 .glass-section, #skills, #about, #education, #blog, #faq, #pricing, #contact {
   background: linear-gradient(135deg,#fdf3f7 0%,#f3efff 45%,#e6fff8 100%) !important;
 }
-#work { background: linear-gradient(135deg,#2b1530,#1d1b4b 55%,#083f3a) !important; }
+
 .glass-card {
   background: rgba(255,255,255,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255,255,255,.8);
@@ -352,3 +352,19 @@ html.lenis body {
 body{background:linear-gradient(160deg,#ffe4d6,#ffd6e8 30%,#d9d4ff 58%,#bdeee6 85%) fixed}
 section{border-radius:2.5rem}
 .glass-section,.glass-card{background:rgba(255,255,255,.55)!important;backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -24px rgba(147,51,234,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+
+/* mockup glass pastel — ALL sections (Shariar 2027-01-01) */
+section:not(#hero), footer{
+  background-image:radial-gradient(ellipse 60% 45% at 15% 0%,rgba(255,255,255,.6),transparent 60%),radial-gradient(ellipse 50% 40% at 90% 100%,rgba(236,44,140,.08),transparent 60%),linear-gradient(135deg,#fdf3f7 0%,#f3efff 45%,#e6fff8 100%)!important;
+  color:#3d2432!important;border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 60px -30px rgba(147,51,234,.35),inset 0 1px 0 rgba(255,255,255,.9);
+  margin:.5rem;border-radius:2.5rem;
+}
+section:not(#hero) :is(h1,h2,h3,h4,h5){color:#3b0a24!important}
+section:not(#hero) :is(.text-white,.text-gray-100,.text-gray-200,.text-gray-300,.text-gray-400,.text-slate-300,.text-slate-400):not(a):not(button){color:#5b4351!important}
+section:not(#hero) [class*="bg-[#0d1116]"],section:not(#hero) [class*="bg-[#14181f]"],section:not(#hero) [class*="bg-[#161b22]"],section:not(#hero) [class*="bg-gray-800"],section:not(#hero) [class*="bg-gray-900"],section:not(#hero) [class*="bg-slate-900"],section:not(#hero) [class*="dark:bg-"]{
+  background:rgba(255,255,255,.55)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-color:rgba(255,255,255,.8)!important;color:#3d2432!important;
+  box-shadow:0 24px 60px -24px rgba(147,51,234,.30),inset 0 1px 0 rgba(255,255,255,.9);
+}
+section:not(#hero) :is(input,textarea,select){background:rgba(255,255,255,.75)!important;color:#2d1220!important;border-color:rgba(236,44,140,.25)!important}
+footer :is(h2,h3,h4,p,a,span){color:#5b4351}
