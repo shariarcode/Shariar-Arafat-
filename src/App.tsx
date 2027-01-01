@@ -146,11 +146,13 @@ const AppInner: React.FC = () => {
         };
     }, [showScrollTop]);
 
-    const EXTRA_SECTIONS = ['resume','education','pricing','blog','faq','process','github','resources','guestbook'];
+    const EXTRA_SECTIONS = ['about','skills','work','german','contact','resume','education','pricing','blog','faq','process','github','resources','guestbook'];
     useEffect(() => {
         const onHash = () => {
-            const id = window.location.hash.replace('#','');
+            const raw = window.location.hash.replace('#','');
+            const id = raw.startsWith('page/') ? raw.slice(5) : raw;
             setActiveExtra(EXTRA_SECTIONS.includes(id) ? id : null);
+            if (EXTRA_SECTIONS.includes(id)) window.scrollTo(0,0);
         };
         onHash();
         window.addEventListener('hashchange', onHash);
@@ -272,7 +274,7 @@ const AppInner: React.FC = () => {
                     <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-8 py-3 bg-white/80 dark:bg-[#21161d]/80 backdrop-blur-xl border-b border-pink-100 dark:border-white/10">
                         <span className="font-black italic text-lg text-gray-900 dark:text-white font-space capitalize">{activeExtra}</span>
                         <button onClick={() => { history.pushState(null,'',window.location.pathname); setActiveExtra(null); }}
-                            className="px-4 py-2 rounded-full bg-pink-500 text-white text-sm font-bold shadow-lg shadow-pink-500/30 active:scale-95 transition">✕ Close</button>
+                            className="px-4 py-2 rounded-full bg-pink-500 text-white text-sm font-bold shadow-lg shadow-pink-500/30 active:scale-95 transition">← Back to Home</button>
                     </div>
                     <Suspense fallback={null}>{React.createElement(SECTION_COMPONENTS[activeExtra])}</Suspense>
                 </div>

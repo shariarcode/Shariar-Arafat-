@@ -118,7 +118,7 @@ const Header: React.FC = () => {
     const visibleNavLinks = [
         { id:'hero', label:'Home', path:'/#hero' },
         ...ESSENTIAL.map(id=>({ id, label: sectionLabel(id), path:`/#${id}` })),
-        ...EXTRA.filter(e=>hasSectionContent(e.id)).map(e=>({ id:e.id, label:e.label, path:`/#${e.id}` })),
+        ...EXTRA.map(e=>({ id:e.id, label:e.label, path:`/#${e.id}` })),
         ...(content.customPages || []).filter(page => page.visible && page.showInNav)
             .map(page => ({ id: page.id, label: page.navLabel, path: `/p/${page.slug}` }))
     ];
@@ -221,7 +221,7 @@ const Header: React.FC = () => {
                                                     return (
                                                         <a 
                                                             key={link.id} 
-                                                            href={link.path}
+                                                            href={`/#page/${link.id}`}
                                                             onClick={() => setIsMoreOpen(false)}
                                                             className={linkClasses}
                                                             data-magnetic
@@ -301,9 +301,12 @@ const Header: React.FC = () => {
                     </div>
                     <div className="flex flex-col p-6 space-y-2 flex-1 overflow-y-auto">
                         {visibleNavLinks.map(link => (
-                            <NavLink key={link.id} href={link.path} onClick={closeMenu} className="text-lg py-3 block w-full border-b border-gray-50 dark:border-gray-800/50">
+                            <a key={link.id}
+                               href={link.id === 'hero' ? '/#hero' : link.path.startsWith('/#') ? `/#page/${link.id}` : link.path}
+                               onClick={closeMenu}
+                               className="text-lg py-3 block w-full border-b border-gray-50 dark:border-gray-800/50 font-medium text-gray-700 dark:text-gray-200 hover:text-pink-500 transition-colors">
                                 {link.label}
-                            </NavLink>
+                            </a>
                         ))}
                         <div className="pt-8 flex justify-center">
                             <SearchButton />
