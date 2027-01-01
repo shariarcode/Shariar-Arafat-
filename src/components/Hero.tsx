@@ -79,8 +79,8 @@ const Hero: React.FC = () => {
                 {/* Main card body */}
                 <div className="mt-3 grid lg:grid-cols-[360px_1fr_72px] xl:grid-cols-[400px_1fr_76px] gap-3 flex-1">
                     {/* Left info panel */}
-                    <div className="order-3 lg:order-1 flex lg:flex-col flex-wrap items-center lg:items-start gap-3 px-2 sm:px-4 py-2 lg:py-6">
-                        <div>
+                    <div className="order-3 lg:order-1 flex flex-col items-stretch lg:items-start gap-4 lg:gap-3 px-3 sm:px-5 lg:px-4 pt-4 pb-1 lg:py-6">
+                        <div className="flex lg:block items-center justify-between gap-3">
                             <p className="hidden lg:block text-[11px] font-bold tracking-widest uppercase text-gray-400">Hello, I'm</p>
                             <div className="hidden lg:block mt-8 relative">
                                 <p className="text-[54px] xl:text-[68px] font-black uppercase text-gray-900 dark:text-white font-space leading-[0.9] tracking-tight">{userName.split(' ')[0]}</p>
@@ -91,21 +91,22 @@ const Hero: React.FC = () => {
                                 <p className="mt-5 text-sm font-bold tracking-[0.35em] uppercase text-gray-700 dark:text-gray-200">German A1 Journey</p>
                                 <p className="mt-1 text-xs tracking-widest text-gray-400">Learning · Creating · Growing</p>
                             </div>
-                            <p className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-500/10 border border-pink-200 dark:border-pink-500/30 text-pink-600 dark:text-pink-300 text-xs font-semibold">
+                            <p className="lg:mt-2 inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-50 dark:bg-pink-500/10 border border-pink-200 dark:border-pink-500/30 text-pink-600 dark:text-pink-300 text-xs font-semibold">
                                 <span className="w-2 h-2 rounded-full bg-pink-500 animate-pulse" />
                                 {heroAvailableText || t.hero.availableForHire}
                             </p>
+                            <span className="lg:hidden text-[11px] font-bold tracking-widest uppercase text-gray-400 text-right">German A1<br className="sm:hidden" /> Journey</span>
                         </div>
-                        <div className="lg:mt-4">
+                        <div className="lg:mt-4 text-left">
                             <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Role</p>
                             <p className="text-base font-bold text-pink-500 font-space uppercase tracking-wide min-h-7 leading-snug">
                                 {displayedRole}<span className="border-r-2 border-pink-500 animate-blink ml-0.5">|</span>
                             </p>
-                            <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-[220px]">{heroSubheading}</p>
+                            <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-none lg:max-w-[220px]">{heroSubheading}</p>
                         </div>
-                        <div className="lg:mt-auto flex lg:flex-col gap-2">
+                        <div className="lg:mt-auto flex flex-wrap lg:flex-col items-start gap-2">
                             {(heroRoles || []).map(role => (
-                                <span key={role} className="px-3 py-1 rounded-full border border-gray-200 dark:border-white/15 text-xs font-semibold text-gray-600 dark:text-gray-300">{role}</span>
+                                <span key={role} className="px-3.5 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/15 text-xs font-semibold text-gray-600 dark:text-gray-300">{role}</span>
                             ))}
                         </div>
                     </div>
@@ -142,15 +143,15 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* Bottom strip */}
-                <div className="mt-3 grid sm:grid-cols-[auto_1fr_auto] items-center gap-4 px-2 sm:px-4 py-3 lg:pr-24">
+                <div className="mt-2 lg:mt-3 grid gap-4 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_auto] items-center px-3 sm:px-5 lg:px-4 py-4 lg:py-3 lg:pr-24 border-t border-pink-100/80 dark:border-white/10 lg:border-t-0">
                     <div className="flex items-center gap-3">
-                        <span className="block w-16 h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-300"><img src={heroImage} alt="" className="w-full h-full object-cover object-[68%_20%] [transform:translateX(-16%)_scale(1.45)]" /></span>
+                        <span className="block w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-300"><img src={heroImage} alt="" className="w-full h-full object-cover object-[68%_20%] [transform:translateX(-16%)_scale(1.45)]" /></span>
                         <div>
                             <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Media</p>
                             <p className="font-bold text-gray-800 dark:text-gray-100 text-sm">{userName}</p>
-                            <div className="flex gap-2 mt-2">
+                            <div className="flex flex-nowrap gap-1.5 sm:gap-2 mt-2">
                                 {socials.map(s => (
-                                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="w-10 h-10 rounded-full grid place-items-center bg-pink-50 dark:bg-white/10 text-pink-600 dark:text-pink-300 border border-pink-100 hover:bg-pink-500 hover:text-white transition [&>svg]:w-[18px] [&>svg]:h-[18px]">{s.icon}</a>
+                                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full grid place-items-center bg-pink-50 dark:bg-white/10 text-pink-600 dark:text-pink-300 border border-pink-100 hover:bg-pink-500 hover:text-white transition [&>svg]:w-[18px] [&>svg]:h-[18px]">{s.icon}</a>
                                 ))}
                             </div>
                         </div>
@@ -160,12 +161,12 @@ const Hero: React.FC = () => {
                         <span className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/15 text-xs font-semibold text-gray-600 dark:text-gray-300">Designer</span>
                         <span className="px-3 py-1.5 rounded-full border border-pink-200 bg-pink-50 dark:bg-pink-500/10 text-xs font-semibold text-pink-600 dark:text-pink-300">📍 {userLocation}</span>
                     </div>
-                    <div className="flex flex-wrap gap-3">
-                        <a href="#contact" className="flex items-center gap-1 px-5 py-3 rounded-full whitespace-nowrap bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-[0_14px_34px_-10px_rgba(236,44,140,.65)] transition active:scale-95">
+                    <div className="grid grid-cols-2 gap-3 sm:col-span-2 lg:col-span-1 lg:flex lg:flex-wrap">
+                        <a href="#contact" className="flex items-center justify-center gap-1 px-4 sm:px-5 py-3 rounded-full whitespace-nowrap bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-[0_14px_34px_-10px_rgba(236,44,140,.65)] transition active:scale-95">
                             {t.hero.getInTouch} <ArrowRightIcon />
                         </a>
                         <a href={resumeUrl || undefined} target="_blank" rel="noopener noreferrer"
-                           className={`flex items-center gap-1 px-5 py-3 rounded-full whitespace-nowrap border border-gray-200 dark:border-white/15 font-bold text-sm text-gray-700 dark:text-gray-200 hover:border-pink-300 hover:text-pink-500 transition active:scale-95 ${!resumeUrl ? 'opacity-50 pointer-events-none' : ''}`}>
+                           className={`flex items-center justify-center gap-1 px-4 sm:px-5 py-3 rounded-full whitespace-nowrap border border-gray-200 dark:border-white/15 font-bold text-sm text-gray-700 dark:text-gray-200 hover:border-pink-300 hover:text-pink-500 transition active:scale-95 ${!resumeUrl ? 'opacity-50 pointer-events-none' : ''}`}>
                             <DownloadIcon /> {t.hero.downloadResume}
                         </a>
                     </div>
