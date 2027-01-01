@@ -274,7 +274,6 @@ const AppInner: React.FC = () => {
     return (
         <div className="bg-slate-50 dark:bg-dark-bg transition-colors duration-300 font-sans relative overflow-x-hidden">
             <SEO />
-            <ReadingProgressBar />
             <CommandPalette />
             <Suspense fallback={null}>
                 <CustomCursor />

@@ -76,9 +76,7 @@ const Hero: React.FC = () => {
                         <button onClick={() => window.dispatchEvent(new Event('open-portfolio-menu'))} aria-label="Open menu" className="p-2.5 rounded-full text-gray-600 dark:text-gray-200 hover:bg-pink-50 dark:hover:bg-white/10 active:scale-95 transition"><MenuIcon className="w-6 h-6" /></button>
                     </div>
                 </div>
-                <div className="mx-2 sm:mx-4 h-1 rounded-full bg-pink-100 dark:bg-white/10 overflow-hidden">
-                    <motion.div className="h-full w-1/3 bg-pink-500 rounded-full" initial={{ x: '-100%' }} animate={{ x: '220%' }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }} />
-                </div>
+                <div className="mx-2 sm:mx-4 h-px bg-pink-100 dark:bg-white/10" aria-hidden="true" />
 
                 {/* Main card body */}
                 <div className="mt-3 grid lg:grid-cols-[360px_1fr_72px] xl:grid-cols-[400px_1fr_76px] gap-3 flex-1">
