@@ -274,7 +274,7 @@ const AppInner: React.FC = () => {
             </Suspense>
 
             {activeExtra && SECTION_COMPONENTS[activeExtra] && (
-                <div className="fixed inset-0 z-[150] bg-[#fdf3f7] dark:bg-[#171016] overflow-y-auto">
+                <div className="page-transition fixed inset-0 z-[150] bg-[#fdf3f7] dark:bg-[#171016] overflow-y-auto">
                     <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-8 py-3 bg-white/80 dark:bg-[#21161d]/80 backdrop-blur-xl border-b border-pink-100 dark:border-white/10">
                         <span className="font-black italic text-lg text-gray-900 dark:text-white font-space capitalize">{activeExtra}</span>
                         <button onClick={() => { history.pushState(null,'',window.location.pathname); setActiveExtra(null); }}

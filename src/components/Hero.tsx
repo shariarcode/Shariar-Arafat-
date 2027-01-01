@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { ArrowRightIcon, DownloadIcon, FacebookIcon, YoutubeIcon, ThreadsIcon, LinkedInIcon, InstagramIcon, GithubIcon } from './Icons';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { heroBurgundy } from '../assets/heroBurgundy';
 import SearchButton from './SearchButton';
 import { MenuIcon } from './Icons';
@@ -14,6 +14,10 @@ const Hero: React.FC = () => {
     const [displayedRole, setDisplayedRole] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);
     const [liked, setLiked] = useState(false);
+    const reduce = useReducedMotion();
+    const { scrollY } = useScroll();
+    const blobY = useTransform(scrollY, [0, 700], [0, reduce ? 0 : 70]);
+    const photoY = useTransform(scrollY, [0, 700], [0, reduce ? 0 : 26]);
 
     useEffect(() => {
         if (!heroRoles?.length) return;
@@ -40,8 +44,8 @@ const Hero: React.FC = () => {
     ];
     return (
         <section id="hero" className="relative overflow-hidden p-2 sm:p-4 font-sans min-h-screen bg-[linear-gradient(135deg,#ffe4d6_0%,#ffd6e8_28%,#d9d4ff_55%,#bdeee6_82%,#ffe9c9_100%)]">
-            <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-pink-300/40 blur-3xl pointer-events-none" aria-hidden="true" />
-            <div className="absolute -bottom-40 -right-24 w-96 h-96 rounded-full bg-rose-200/50 blur-3xl pointer-events-none" aria-hidden="true" />
+            <motion.div style={{y:blobY}} className="hero-blob absolute -top-32 -left-32 w-96 h-96 rounded-full bg-pink-300/40 blur-3xl pointer-events-none" aria-hidden="true" />
+            <motion.div style={{y:blobY}} className="hero-blob hero-blob-2 absolute -bottom-40 -right-24 w-96 h-96 rounded-full bg-rose-200/50 blur-3xl pointer-events-none" aria-hidden="true" />
 
             <motion.div
                 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
@@ -107,7 +111,7 @@ const Hero: React.FC = () => {
                     </div>
 
                     {/* Huge central photo */}
-                    <div className="order-1 lg:order-2 relative rounded-[2rem] sm:rounded-[2.8rem] overflow-hidden bg-pink-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,.6)] min-h-[500px] sm:min-h-[560px] lg:min-h-0 h-full">
+                    <motion.div style={{y:photoY}} initial={{opacity:0,scale:.985}} animate={{opacity:1,scale:1}} transition={{duration:reduce?0:.8,ease:[0.22,1,0.36,1]}} className="order-1 lg:order-2 relative rounded-[2rem] sm:rounded-[2.8rem] overflow-hidden bg-pink-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,.6)] min-h-[500px] sm:min-h-[560px] lg:min-h-0 h-full">
                         <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-top blur-2xl scale-110 opacity-60" />
                         <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[84%_8%] md:object-[82%_10%] scale-[1.18] origin-[50%_16%] md:max-lg:[transform:translateX(-6%)_scale(1.22)] lg:object-[68%_0%] lg:[transform:translateX(-10%)_scale(1.16)] lg:origin-[50%_0%]" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
@@ -126,7 +130,7 @@ const Hero: React.FC = () => {
                             <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur text-gray-800 text-[11px] sm:text-xs font-bold shadow whitespace-nowrap">✎ Designer</span>
                             <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur text-gray-800 text-[11px] sm:text-xs font-bold shadow whitespace-nowrap">📍 {userLocation}</span>
                         </div>
-                    </div>
+                    </motion.div>
 
                     {/* Right icon rail */}
                     <div className="order-2 lg:order-3 hidden lg:flex lg:flex-col flex-row flex-wrap justify-center items-center gap-2.5 py-3 lg:py-6">

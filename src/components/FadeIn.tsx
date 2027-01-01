@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface FadeInProps {
     children: ReactNode;
@@ -26,14 +26,14 @@ const containerVariants = (staggerDelay: number) => ({
 const childVariants = (direction: FadeInProps['direction']) => ({
     hidden: {
         opacity: 0,
-        y: direction === 'up' ? 30 : direction === 'down' ? -30 : 0,
+        y: direction === 'up' ? 36 : direction === 'down' ? -36 : 0, scale: .97, filter: 'blur(6px)',
         x: direction === 'left' ? 30 : direction === 'right' ? -30 : 0,
     },
     visible: {
         opacity: 1,
         y: 0,
-        x: 0,
-        transition: { duration: 0.5, ease: 'easeOut' as const },
+        x: 0, scale: 1, filter: 'blur(0px)',
+        transition: { duration: 0.65, ease: [0.22,1,0.36,1] as const },
     },
 });
 
@@ -46,9 +46,10 @@ const FadeIn: React.FC<FadeInProps> = ({
     stagger = false,
     staggerDelay = 0.08,
 }) => {
+    const reduce = useReducedMotion();
     const hiddenState = {
         opacity: 0,
-        y: direction === 'up' ? 40 : direction === 'down' ? -40 : 0,
+        y: reduce ? 0 : direction === 'up' ? 44 : direction === 'down' ? -44 : 0, scale: reduce ? 1 : .975, filter: reduce ? 'blur(0px)' : 'blur(7px)',
         x: direction === 'left' ? 40 : direction === 'right' ? -40 : 0,
     };
 
@@ -75,9 +76,9 @@ const FadeIn: React.FC<FadeInProps> = ({
     return (
         <motion.div
             initial={hiddenState}
-            whileInView={{ opacity: 1, y: 0, x: 0 }}
+            whileInView={{ opacity: 1, y: 0, x: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration, delay, ease: 'easeOut' }}
+            transition={{ duration: reduce ? 0 : Math.max(duration, .65), delay: reduce ? 0 : delay, ease: [0.22,1,0.36,1] }}
             className={className}
         >
             {children}

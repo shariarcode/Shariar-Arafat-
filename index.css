@@ -368,3 +368,28 @@ section:not(#hero) [class*="bg-[#0d1116]"],section:not(#hero) [class*="bg-[#1418
 }
 section:not(#hero) :is(input,textarea,select){background:rgba(255,255,255,.75)!important;color:#2d1220!important;border-color:rgba(236,44,140,.25)!important}
 footer :is(h2,h3,h4,p,a,span){color:#5b4351}
+
+/* ── Reference-video motion (2027-01-02): parallax layers, card stagger feel,
+   zoom/crossfade, 3D card lift — light versions for portfolio ── */
+.hero-blob{animation:hero-drift 14s ease-in-out infinite alternate;will-change:transform}
+.hero-blob-2{animation-duration:18s;animation-direction:alternate-reverse}
+@keyframes hero-drift{from{translate:0 0}to{translate:36px 24px}}
+@media (hover:hover) and (pointer:fine){
+  .glass-card{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .45s}
+  .glass-card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 34px 70px -24px rgba(236,44,140,.38),inset 0 1px 0 rgba(255,255,255,.95)}
+  section:not(#hero) img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+  section:not(#hero) a:hover img,section:not(#hero) [class*="rounded"]:hover>img{transform:scale(1.045)}
+  #hero nav a{position:relative}
+  #hero nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;border-radius:2px;background:#ec2c8c;transition:right .35s cubic-bezier(.22,1,.36,1)}
+  #hero nav a:hover::after{right:0}
+  a[class*="rounded-full"],button[class*="rounded-full"]{transition:transform .3s cubic-bezier(.22,1,.36,1),filter .3s,box-shadow .3s}
+  a[class*="rounded-full"]:hover,button[class*="rounded-full"]:hover{transform:translateY(-2px)}
+}
+.section-heading::after{content:"";display:block;width:72px;height:4px;margin:.65rem auto 0;border-radius:99px;background:linear-gradient(90deg,#ec2c8c,#a855f7,#2dd4bf);transform-origin:left;animation:heading-sweep .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes heading-sweep{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+.page-transition{animation:page-in .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes page-in{from{opacity:0;transform:translateY(26px) scale(.995)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .glass-card:hover,a[class*="rounded-full"]:hover,button[class*="rounded-full"]:hover{transform:none}
+}
