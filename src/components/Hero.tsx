@@ -68,7 +68,7 @@ const Hero: React.FC = () => {
                             <a key={label} href={href} className="hover:text-pink-500 transition-colors">{label}</a>
                         ))}
                     </nav>
-                    <span className="block w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-400 ring-offset-2 ring-offset-white dark:ring-offset-[#21161d]"><img src={heroImage} alt={userName} className="w-full h-full object-cover object-[68%_20%] [transform:translateX(-16%)_scale(1.45)]" /></span>
+                    <span className="block w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-400 ring-offset-2 ring-offset-white dark:ring-offset-[#21161d]"><img src={heroImage} alt={userName} className="w-full h-full object-cover object-[100%_15%] scale-[1.15]" /></span>
                     <div className="flex items-center gap-2 sm:gap-3">
                         <span className="hidden md:block"><SearchButton /></span>
                         {resumeUrl && <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="shine hidden md:inline-flex px-5 py-2.5 rounded-full bg-pink-500 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-pink-500/30 active:scale-95 transition">{t.nav.resume}</a>}
@@ -150,7 +150,7 @@ const Hero: React.FC = () => {
                 {/* Bottom strip */}
                 <div style={{'--d':'0.55s'} as React.CSSProperties} className="hero-rise mt-2 lg:mt-3 grid gap-4 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_auto] lg:justify-between items-center px-3 sm:px-5 lg:px-4 py-4 lg:py-3 lg:pr-24 border-t border-pink-100/80 dark:border-white/10 lg:border-t-0">
                     <div className="flex items-center gap-3">
-                        <span className="block w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-300"><img src={heroImage} alt="" className="w-full h-full object-cover object-[68%_20%] [transform:translateX(-16%)_scale(1.45)]" /></span>
+                        <span className="block w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-300"><img src={heroImage} alt="" className="w-full h-full object-cover object-[100%_15%] scale-[1.15]" /></span>
                         <div>
                             <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Media</p>
                             <div className="flex flex-nowrap gap-1.5 sm:gap-2 mt-2">
