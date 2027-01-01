@@ -161,7 +161,7 @@ const Hero: React.FC = () => {
                         <span className="px-3 py-1.5 rounded-full border border-pink-200 bg-pink-50 dark:bg-pink-500/10 text-xs font-semibold text-pink-600 dark:text-pink-300">📍 {userLocation}</span>
                     </div>
                     <div className="flex flex-wrap gap-3">
-                        <a href="#contact" className="flex items-center gap-1 px-5 py-3 rounded-full whitespace-nowrap bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-lg shadow-pink-500/30 transition active:scale-95">
+                        <a href="#contact" className="flex items-center gap-1 px-5 py-3 rounded-full whitespace-nowrap bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-[0_14px_34px_-10px_rgba(236,44,140,.65)] transition active:scale-95">
                             {t.hero.getInTouch} <ArrowRightIcon />
                         </a>
                         <a href={resumeUrl || undefined} target="_blank" rel="noopener noreferrer"

@@ -329,3 +329,21 @@ html.lenis body {
 :is(#about,#skills,#education,#blog,#faq,#pricing,#contact,#resume,#process,#resources,#guestbook,#github,#german,#stats,.glass-section) :is(input,textarea,select) {
   color: #2d1220;
 }
+
+/* ── Tasteful effects: satin texture, soft glow (subtle, professional) ── */
+.glass-section, #skills, #about, #education, #blog, #faq, #pricing, #contact, #german {
+  background-image:
+    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 100%, rgba(236,44,140,.07), transparent 60%),
+    linear-gradient(135deg,#fdf3f7 0%,#f3efff 45%,#e6fff8 100%) !important;
+}
+#hero .ring-pink-400, #hero .ring-pink-300 {
+  box-shadow: 0 0 0 2px rgba(236,44,140,.25), 0 10px 28px -8px rgba(236,44,140,.55);
+}
+#contact input, #contact textarea {
+  box-shadow: inset 0 2px 8px rgba(122,16,63,.08), inset 0 -1px 0 rgba(255,255,255,.9);
+}
+#german .glass-card::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background: linear-gradient(120deg, rgba(236,44,140,.10), transparent 40%, rgba(45,212,191,.10));
+}
