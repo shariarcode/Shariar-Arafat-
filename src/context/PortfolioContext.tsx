@@ -284,7 +284,7 @@ const mergeContentData = (saved: Partial<PortfolioData>, defaults: PortfolioData
 };
 
 export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [content, setContent] = useState<PortfolioData>(DEFAULT_PORTFOLIO_DATA);
+    const [content, setContent] = useState<PortfolioData>(() => mergeContentData({}, DEFAULT_PORTFOLIO_DATA));
     const [loading, setLoading] = useState(true);
     const [isAdmin, setIsAdminState] = useState(() => {
         return localStorage.getItem('isAdmin') === 'true' || sessionStorage.getItem('isAdmin') === 'true';
@@ -362,7 +362,7 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
     useEffect(() => {
         localStorage.removeItem('darkMode');
         localStorage.removeItem('language');
-        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('dark');
     }, []);
 
 

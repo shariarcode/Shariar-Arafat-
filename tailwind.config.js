@@ -7,10 +7,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#00df8f',
-        'primary-light': '#33ebd2',
-        'primary-dark': '#00b373',
-        secondary: '#00b373',
+        primary: '#ec2c8c',
+        'primary-light': '#f472b6',
+        'primary-dark': '#db2777',
+        secondary: '#db2777',
         'dark-bg': '#0d1116',
         'dark-surface': '#14181f',
         'dark-card': '#161b22',

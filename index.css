@@ -178,7 +178,7 @@
 /* ── Blink cursor ────────────────────────────── */
 @keyframes blink {
     from, to { border-color: transparent; }
-    50%       { border-color: #00df8f; }
+    50%       { border-color: #ec2c8c; }
 }
 .animate-blink {
     animation: blink 1s step-end infinite;
@@ -266,7 +266,7 @@ html.lenis body {
 
 /* ── Focus ring ──────────────────────────────── */
 *:focus-visible {
-    outline: 2px solid #00df8f;
+    outline: 2px solid #ec2c8c;
     outline-offset: 3px;
     border-radius: 4px;
 }
@@ -289,3 +289,21 @@ html.lenis body {
 }
 
 
+
+/* Glassmorphism pastel (reference 16905) harmonized with pink idol hero */
+.glass-section, #skills, #about, #education, #blog, #faq, #pricing, #contact {
+  background: linear-gradient(135deg,#fdf3f7 0%,#f3efff 45%,#e6fff8 100%) !important;
+}
+#work { background: linear-gradient(135deg,#2b1530,#1d1b4b 55%,#083f3a) !important; }
+.glass-card {
+  background: rgba(255,255,255,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.8);
+  box-shadow: 0 24px 60px -18px rgba(168,85,247,.35), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.glass-chip {
+  background: rgba(255,255,255,.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.75); box-shadow: 0 8px 24px -10px rgba(236,44,140,.3);
+}
+#skills [class*="rounded"], #work [class*="rounded-3xl"], #about [class*="rounded-3xl"] {
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}

@@ -1,430 +1,157 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { ArrowRightIcon, DownloadIcon, LinkIcon, LinkedInIcon, BehanceIcon, DribbbleIcon, InstagramIcon, GithubIcon } from './Icons';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion, useMotionValue, useTransform, MotionValue } from 'framer-motion';
-
-gsap.registerPlugin(ScrollTrigger);
+import { motion } from 'framer-motion';
+import { heroBurgundy } from '../assets/heroBurgundy';
 
 const Hero: React.FC = () => {
     const { content, t } = usePortfolio();
-    const { userName, heroImage, heroRoles, heroSubheading, socialLinks, heroAvailableText, resumeUrl } = content;
+    const { userName, userLocation, heroRoles, heroSubheading, socialLinks, heroAvailableText, resumeUrl } = content;
+    const heroImage = heroBurgundy;
     const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
     const [displayedRole, setDisplayedRole] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);
-    const heroRef = useRef<HTMLDivElement>(null);
+    const [liked, setLiked] = useState(false);
 
-    // Mobile lanyard coordinates & path (shortened to 90px)
-    const mCardX = useMotionValue(0);
-    const mCardY = useMotionValue(0);
-    const mPathD = useTransform([mCardX, mCardY], ([cx, cy]) => {
-        const x = Number(cx);
-        const y = Number(cy);
-        const sx = 150;
-        const sy = 0;
-        const ex = 150 + x;
-        const ey = 90 + y;
-        
-        const cpx = sx + (ex - sx) * 0.15;
-        const cpy = sy + (ey - sy) * 0.5;
-        
-        return `M ${sx} ${sy} Q ${cpx} ${cpy} ${ex} ${ey}`;
-    });
-    const mClipX = useTransform(mCardX, x => 150 + Number(x));
-    const mClipY = useTransform(mCardY, y => 90 + Number(y));
-
-    // Desktop lanyard coordinates & path (standard 140px)
-    const dCardX = useMotionValue(0);
-    const dCardY = useMotionValue(0);
-    const dPathD = useTransform([dCardX, dCardY], ([cx, cy]) => {
-        const x = Number(cx);
-        const y = Number(cy);
-        const sx = 150;
-        const sy = 0;
-        const ex = 150 + x;
-        const ey = 140 + y;
-        
-        const cpx = sx + (ex - sx) * 0.15;
-        const cpy = sy + (ey - sy) * 0.5;
-        
-        return `M ${sx} ${sy} Q ${cpx} ${cpy} ${ex} ${ey}`;
-    });
-    const dClipX = useTransform(dCardX, x => 150 + Number(x));
-    const dClipY = useTransform(dCardY, y => 140 + Number(y));
-
-    // Typing animation for roles
     useEffect(() => {
-        const handleTyping = () => {
-            const fullRole = heroRoles[currentRoleIndex];
+        if (!heroRoles?.length) return;
+        const fullRole = heroRoles[currentRoleIndex % heroRoles.length];
+        const timeout = setTimeout(() => {
             if (isDeleting) {
                 setDisplayedRole(fullRole.substring(0, displayedRole.length - 1));
+                if (displayedRole === "") { setIsDeleting(false); setCurrentRoleIndex(p => (p + 1) % heroRoles.length); }
             } else {
                 setDisplayedRole(fullRole.substring(0, displayedRole.length + 1));
+                if (displayedRole === fullRole) setTimeout(() => setIsDeleting(true), 2000);
             }
-            if (!isDeleting && displayedRole === fullRole) {
-                setTimeout(() => setIsDeleting(true), 2000);
-            } else if (isDeleting && displayedRole === "") {
-                setIsDeleting(false);
-                setCurrentRoleIndex((prev) => (prev + 1) % heroRoles.length);
-            }
-        };
-        const typingTimeout = setTimeout(handleTyping, isDeleting ? 70 : 120);
-        return () => clearTimeout(typingTimeout);
+        }, isDeleting ? 70 : 120);
+        return () => clearTimeout(timeout);
     }, [displayedRole, isDeleting, currentRoleIndex, heroRoles]);
 
-    // GSAP Entrance and Parallax scroll-exit animations
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Split character reveal for name and greetings
-            gsap.fromTo('.char-span', 
-                { opacity: 0, y: 35, rotateX: -20 },
-                { opacity: 1, y: 0, rotateX: 0, duration: 0.6, stagger: 0.025, ease: 'power3.out', delay: 0.1 }
-            );
-
-            // Animate other text blocks (Subheadings, buttons)
-            gsap.fromTo('.hero-fade-in',
-                { opacity: 0, y: 25 },
-                { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', delay: 0.5 }
-            );
-
-            // Parallax mouse movements for background blobs and avatar
-            const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-            if (!isTouch) {
-                const handleMouseMove = (e: MouseEvent) => {
-                    const { clientX, clientY } = e;
-                    const xPercent = (clientX / window.innerWidth - 0.5) * 2;
-                    const yPercent = (clientY / window.innerHeight - 0.5) * 2;
-
-                    gsap.to('.parallax-avatar', {
-                        x: xPercent * 20,
-                        y: yPercent * 20,
-                        duration: 0.6,
-                        ease: 'power2.out'
-                    });
-
-                    gsap.to('.aurora-blob-1', { x: xPercent * -30, y: yPercent * -30, duration: 0.8, ease: 'power2.out' });
-                    gsap.to('.aurora-blob-2', { x: xPercent * 25, y: yPercent * 25, duration: 0.8, ease: 'power2.out' });
-                };
-                window.addEventListener('mousemove', handleMouseMove);
-                return () => window.removeEventListener('mousemove', handleMouseMove);
-            }
-        }, heroRef);
-
-        // Scroll exit timelines
-        const tlExit = gsap.timeline({
-            scrollTrigger: {
-                trigger: '#hero',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: true,
-            }
-        });
-
-        tlExit.to('.hero-text-content', {
-            y: 120,
-            opacity: 0,
-            ease: 'none'
-        }, 0);
-
-        tlExit.to('.parallax-avatar', {
-            y: -50,
-            scale: 0.92,
-            opacity: 0.3,
-            ease: 'none'
-        }, 0);
-
-        return () => {
-            ctx.revert();
-            ScrollTrigger.getAll().forEach(t => {
-                if (t.trigger === '#hero') t.kill();
-            });
-        };
-    }, []);
-
-    const renderCard = (
-        cardX: MotionValue<number>,
-        cardY: MotionValue<number>,
-        pathD: MotionValue<string>,
-        clipX: MotionValue<number>,
-        clipY: MotionValue<number>,
-        isMobileCard: boolean
-    ) => {
-        return (
-            <div className="relative w-[300px] h-full overflow-visible mx-auto">
-                {/* Lanyard SVG */}
-                <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible z-10">
-                    {/* Glow path */}
-                    <motion.path
-                        d={pathD}
-                        fill="none"
-                        stroke="#00df8f"
-                        strokeWidth="3"
-                        strokeOpacity="0.3"
-                        className="blur-[2px]"
-                    />
-                    {/* Core path */}
-                    <motion.path
-                        d={pathD}
-                        fill="none"
-                        stroke="url(#lanyard-gradient)"
-                        strokeWidth="1.5"
-                    />
-                    <defs>
-                        <linearGradient id="lanyard-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stopColor="#00df8f" stopOpacity="0.8" />
-                            <stop offset="100%" stopColor="#00b373" stopOpacity="1" />
-                        </linearGradient>
-                    </defs>
-                    {/* Clip ring */}
-                    <motion.circle
-                        cx={clipX}
-                        cy={clipY}
-                        r="5.5"
-                        fill="#14181f"
-                        stroke="#00df8f"
-                        strokeWidth="2.5"
-                    />
-                    <motion.rect
-                        x={useTransform(clipX, cx => Number(cx) - 4)}
-                        y={useTransform(clipY, cy => Number(cy))}
-                        width="8"
-                        height="10"
-                        rx="2"
-                        fill="#14181f"
-                        stroke="#00df8f"
-                        strokeWidth="1.5"
-                    />
-                </svg>
-
-                {/* Draggable Card */}
-                <motion.div
-                    drag
-                    dragElastic={0.2}
-                    dragMomentum={false}
-                    dragTransition={{ bounceStiffness: 400, bounceDamping: 20 }}
-                    dragConstraints={isMobileCard ? { left: -60, right: 60, top: -40, bottom: 80 } : { left: -120, right: 120, top: -80, bottom: 150 }}
-                    style={{ x: cardX, y: cardY }}
-                    whileDrag={{ cursor: "grabbing" }}
-                    className={
-                        isMobileCard
-                            ? "absolute top-[90px] left-1/2 -ml-[105px] w-[210px] h-[310px] z-20 cursor-grab active:cursor-grabbing"
-                            : "absolute top-[140px] left-1/2 -ml-[135px] w-[270px] h-[390px] z-20 cursor-grab active:cursor-grabbing"
-                    }
-                >
-                    <motion.div
-                        animate={{ 
-                            y: [0, -8, 0],
-                            rotate: [-1.2, 1.2, -1.2]
-                        }}
-                        transition={{ 
-                            y: { repeat: Infinity, duration: 5.5, ease: "easeInOut" },
-                            rotate: { repeat: Infinity, duration: 6.5, ease: "easeInOut" }
-                        }}
-                        whileHover={{ scale: 1.03 }}
-                        className={`w-full h-full bg-[#14181f]/85 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl relative flex flex-col items-center justify-between ${isMobileCard ? 'p-4' : 'p-5'}`}
-                    >
-                        {/* Card glow accent */}
-                        <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-[#00df8f]/10 to-transparent pointer-events-none opacity-50" />
-                        
-                        {/* Slot/Hole for clip */}
-                        <div className={`bg-[#0d1116] border border-white/10 rounded-full z-10 ${isMobileCard ? 'w-6 h-1.5' : 'w-8 h-2'}`} />
-
-                        {/* Header */}
-                        <div className="w-full flex justify-between items-center text-[9px] font-bold text-gray-400 font-space tracking-widest mt-2 z-10">
-                            <div className="flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                                ACCESS SECURED
-                            </div>
-                            <span>ID: #2026</span>
-                        </div>
-
-                        {/* Divider */}
-                        <div className="w-full h-px bg-white/5 my-2 z-10" />
-
-                        {/* Rectangular photo frame */}
-                        <div className={`relative rounded-xl md:rounded-2xl p-[1.5px] bg-gradient-to-br from-primary to-secondary z-10 shadow-lg shadow-primary/10 ${isMobileCard ? 'w-28 h-32' : 'w-36 h-40'}`}>
-                            <div className="w-full h-full rounded-xl md:rounded-2xl overflow-hidden bg-[#14181f] p-[2px]">
-                                <img
-                                    src={heroImage}
-                                    alt={userName}
-                                    className="rounded-xl object-cover object-top w-full h-full pointer-events-none"
-                                    draggable="false"
-                                />
-                            </div>
-                            {/* Status tag */}
-                            <div className="absolute -bottom-1.5 -right-1.5 bg-primary/20 border border-primary/40 backdrop-blur-md rounded-full px-2 py-0.5 shadow-lg flex items-center gap-1 text-[8px] font-bold text-primary select-none">
-                                <span className="relative flex h-1.5 w-1.5">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-455 opacity-75" />
-                                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-                                </span>
-                                ACTIVE
-                            </div>
-                        </div>
-
-                        {/* User details */}
-                        <div className={`text-center z-10 ${isMobileCard ? 'my-2' : 'my-3'}`}>
-                            <h3 className={`font-black tracking-tight text-white font-space ${isMobileCard ? 'text-base' : 'text-lg'}`}>
-                                {userName}
-                            </h3>
-                            <p className={`font-bold text-primary uppercase tracking-widest mt-1 font-space ${isMobileCard ? 'text-[9px]' : 'text-[10px]'}`}>
-                                {displayedRole || "DEVELOPER"}
-                            </p>
-                        </div>
-
-                        {/* Barcode representing Scan key */}
-                        <div className={`w-full flex flex-col items-center z-10 mb-2 ${isMobileCard ? 'gap-1' : 'gap-1.5'}`}>
-                            {/* Barcode lines */}
-                            <div className={`w-full flex items-center justify-center gap-px opacity-70 bg-white/5 p-1 rounded ${isMobileCard ? 'h-5' : 'h-6'}`}>
-                                {[1, 3, 2, 4, 1, 2, 3, 1, 4, 2, 1, 3, 2, 4, 1, 3, 2, 1, 4, 3, 2, 1, 4].map((w, idx) => (
-                                    <div 
-                                        key={idx} 
-                                        className="h-full bg-white" 
-                                        style={{ width: `${w}px` }} 
-                                    />
-                                ))}
-                            </div>
-                            <span className={`font-bold text-gray-500 tracking-[0.25em] font-space uppercase ${isMobileCard ? 'text-[6px]' : 'text-[7px]'}`}>
-                                * DEV-ACCESS-AUTHENTICATED *
-                            </span>
-                        </div>
-                    </motion.div>
-                </motion.div>
-            </div>
-        );
-    };
+    const socials = [
+        { href: socialLinks?.github, icon: <GithubIcon />, label: 'GitHub' },
+        { href: socialLinks?.instagram, icon: <InstagramIcon />, label: 'Instagram' },
+        { href: socialLinks?.linkedin, icon: <LinkedInIcon />, label: 'LinkedIn' },
+        { href: socialLinks?.behance, icon: <BehanceIcon />, label: 'Behance' },
+        { href: socialLinks?.dribbble, icon: <DribbbleIcon />, label: 'Dribbble' },
+        { href: socialLinks?.website, icon: <LinkIcon />, label: 'Website' },
+    ].filter(s => s.href && s.href !== '#' && s.href !== '');
 
     return (
-        <section ref={heroRef} id="hero" className="min-h-[100dvh] flex items-center pt-28 sm:pt-24 pb-12 relative overflow-hidden bg-slate-50 dark:bg-dark-bg grid-bg font-sans">
-            {/* Ambient animated visual backgrounds */}
-            <div className="aurora-bg absolute inset-0 pointer-events-none" aria-hidden="true">
-                <div className="aurora-blob aurora-blob-1" />
-                <div className="aurora-blob aurora-blob-2" />
-                <div className="aurora-blob aurora-blob-3" />
-                <div className="aurora-blob aurora-blob-4" />
-                <div className="aurora-noise" />
-            </div>
+        <section id="hero" className="relative overflow-hidden bg-[#fdf3f7] dark:bg-[#171016] pt-24 sm:pt-28 pb-10 px-3 sm:px-6 font-sans">
+            <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-pink-300/40 blur-3xl pointer-events-none" aria-hidden="true" />
+            <div className="absolute -bottom-40 -right-24 w-96 h-96 rounded-full bg-rose-200/50 blur-3xl pointer-events-none" aria-hidden="true" />
 
-            {/* Giant Background Outline Typography Watermark */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden translate-x-20 translate-y-16">
-                <span className="text-[12vw] sm:text-[18vw] font-black tracking-tighter text-gray-950/[0.02] dark:text-white/[0.02] uppercase font-space select-none blur-[3px]" style={{ WebkitTextStroke: '1.5px currentColor' }}>
-                    SA
-                </span>
-            </div>
-
-            {/* Floating Decorative Elements */}
-            <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-                <motion.div 
-                    className="absolute bottom-1/4 right-20 w-16 h-16 rounded-xl border border-secondary/20 bg-secondary/5 hidden md:block"
-                    animate={{ y: [0, 25, 0], rotate: [0, -360], scale: [1, 0.9, 1] }}
-                    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                />
-                <motion.div 
-                    className="absolute top-1/3 right-1/3 w-8 h-8 rounded-lg border border-primary/20 bg-primary/5 hidden lg:block"
-                    animate={{ x: [0, 15, 0], y: [0, -15, 0] }}
-                    transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                />
-            </div>
-
-            <div className="container mx-auto px-6 flex flex-col lg:flex-row items-center justify-between relative z-10">
-                {/* Text contents */}
-                <div className="lg:w-1/2 text-center lg:text-left mt-0 hero-text-content">
-                    <span className="hero-fade-in inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-4 shadow-[0_0_15px_rgba(0,223,143,0.1)] hover:scale-105 transition-transform" data-magnetic>
-                        <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            <motion.div
+                initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="relative max-w-6xl mx-auto bg-white dark:bg-[#21161d] rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_30px_80px_-20px_rgba(236,44,140,0.35)] border border-pink-100 dark:border-white/10 p-3 sm:p-5"
+            >
+                {/* Top bar */}
+                <div className="flex items-center justify-between px-2 sm:px-4 py-2">
+                    <div className="flex items-center gap-2 text-gray-400">
+                        <span className="grid grid-cols-2 gap-0.5" aria-hidden="true">
+                            {[0,1,2,3].map(i => <span key={i} className="w-1.5 h-1.5 rounded-[3px] bg-gray-300 dark:bg-gray-600" />)}
                         </span>
-                        {heroAvailableText || t.hero.availableForHire}
-                    </span>
+                        <span className="hidden sm:inline text-[11px] font-bold tracking-widest uppercase">Portfolio</span>
+                    </div>
+                    <span className="block w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-400 ring-offset-2 ring-offset-white dark:ring-offset-[#21161d]"><img src={heroImage} alt={userName} className="w-full h-full object-cover object-[100%_15%] scale-[1.35]" /></span>
+                    <div className="flex items-center gap-3">
+                        <span className="text-pink-500 text-lg leading-none" aria-hidden="true">★</span>
+                        <span className="font-black italic text-xl tracking-tighter text-gray-900 dark:text-white font-space">SA</span>
+                    </div>
+                </div>
+                <div className="mx-2 sm:mx-4 h-1 rounded-full bg-pink-100 dark:bg-white/10 overflow-hidden">
+                    <motion.div className="h-full w-1/3 bg-pink-500 rounded-full" initial={{ x: '-100%' }} animate={{ x: '220%' }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }} />
+                </div>
 
-                    <p className="hero-fade-in text-gray-400 dark:text-gray-500 font-bold tracking-widest text-sm font-space uppercase mb-1 z-10 relative">
-                        Hello, I'm
-                    </p>
-                    <h1 className="hero-fade-in text-5xl sm:text-6xl md:text-7xl font-extrabold text-gray-900 dark:text-white mt-1 mb-2 leading-none tracking-tight font-space z-10 relative">
-                        {userName}
-                    </h1>
-
-                    <div className="hero-fade-in mt-4 text-xl md:text-2xl text-primary font-bold h-8 font-space tracking-wider uppercase z-10 relative">
-                        <span>{displayedRole}</span>
-                        <span className="border-r-2 border-primary animate-blink ml-1">|</span>
+                {/* Main card body */}
+                <div className="mt-3 grid lg:grid-cols-[220px_1fr_64px] gap-3">
+                    {/* Left info panel */}
+                    <div className="order-2 lg:order-1 flex lg:flex-col flex-wrap items-center lg:items-start gap-3 px-2 sm:px-4 py-2 lg:py-6">
+                        <div>
+                            <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Hello, I'm</p>
+                            <p className="text-5xl font-black text-gray-900 dark:text-white font-space leading-none mt-1">SA</p>
+                            <p className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-500/10 border border-pink-200 dark:border-pink-500/30 text-pink-600 dark:text-pink-300 text-xs font-semibold">
+                                <span className="w-2 h-2 rounded-full bg-pink-500 animate-pulse" />
+                                {heroAvailableText || t.hero.availableForHire}
+                            </p>
+                        </div>
+                        <div className="lg:mt-4">
+                            <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Role</p>
+                            <p className="text-base font-bold text-pink-500 font-space uppercase tracking-wide min-h-7 leading-snug">
+                                {displayedRole}<span className="border-r-2 border-pink-500 animate-blink ml-0.5">|</span>
+                            </p>
+                            <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-[220px]">{heroSubheading}</p>
+                        </div>
+                        <div className="lg:mt-auto flex lg:flex-col gap-2">
+                            {(heroRoles || []).map(role => (
+                                <span key={role} className="px-3 py-1 rounded-full border border-gray-200 dark:border-white/15 text-xs font-semibold text-gray-600 dark:text-gray-300">{role}</span>
+                            ))}
+                        </div>
                     </div>
 
-                    <p className="hero-fade-in mt-6 text-gray-500 dark:text-gray-400 max-w-lg mx-auto lg:mx-0 leading-relaxed z-10 relative">
-                        {heroSubheading}
-                    </p>
-
-                    {/* MOBILE ONLY: ID CARD CONTAINER (centered, smaller, positioned after description and before CTAs) */}
-                    <div className="flex lg:hidden justify-center relative w-full h-[400px] select-none overflow-visible mt-8 mb-6 parallax-avatar z-10">
-                        {renderCard(mCardX, mCardY, mPathD, mClipX, mClipY, true)}
+                    {/* Huge central photo */}
+                    <div className="order-1 lg:order-2 relative rounded-[1.6rem] sm:rounded-[2rem] overflow-hidden bg-pink-100 min-h-[420px] sm:min-h-[520px]">
+                        <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-top blur-2xl scale-110 opacity-60" />
+                        <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[88%_12%] scale-[1.05] lg:object-[78%_15%] lg:scale-[1.10] lg:translate-x-[8%]" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
+                        <button
+                            onClick={() => setLiked(v => !v)} aria-label="Like"
+                            className={`absolute left-4 bottom-28 sm:bottom-32 w-12 h-12 rounded-full grid place-items-center text-xl shadow-lg transition-transform active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-500/90 text-white hover:scale-105'}`}
+                        >♥</button>
+                        {/* Glass name badge */}
+                        <div className="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 rounded-3xl bg-white/25 backdrop-blur-md border border-white/40 px-5 py-4 shadow-xl">
+                            <h1 className="text-3xl sm:text-5xl font-black italic tracking-tight text-white font-space leading-none drop-shadow">
+                                {userName.split(' ')[0]}<span className="text-pink-400 not-italic"> ✕ </span>{userName.split(' ').slice(1).join(' ') || ''}
+                            </h1>
+                            <p className="mt-1.5 text-white/90 text-xs sm:text-sm font-semibold tracking-wide">🇩🇪 German A1 Journey · {userLocation}</p>
+                        </div>
                     </div>
 
-                    {/* CTA buttons */}
-                    <div className="hero-fade-in mt-0 md:mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a
-                            href="#contact"
-                            className="w-full sm:w-auto flex items-center justify-center px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all duration-300 font-space"
-                            data-magnetic
-                        >
+                    {/* Right icon rail */}
+                    <div className="order-3 hidden lg:flex flex-col items-center gap-3 py-6">
+                        <button onClick={() => setLiked(v => !v)} aria-label="Like" className={`w-11 h-11 rounded-full grid place-items-center shadow transition active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-50 dark:bg-white/10 text-pink-500'}`}>♥</button>
+                        {socials.map(s => (
+                            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
+                               className="w-11 h-11 rounded-full grid place-items-center bg-gray-50 dark:bg-white/10 text-gray-500 dark:text-gray-300 border border-gray-100 dark:border-white/10 hover:text-pink-500 hover:border-pink-300 transition">
+                                {s.icon}
+                            </a>
+                        ))}
+                        <span className="mt-auto text-pink-500" aria-hidden="true">★</span>
+                    </div>
+                </div>
+
+                {/* Bottom strip */}
+                <div className="mt-3 grid sm:grid-cols-[auto_1fr_auto] items-center gap-4 px-2 sm:px-4 py-3">
+                    <div className="flex items-center gap-3">
+                        <span className="block w-16 h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-pink-300"><img src={heroImage} alt="" className="w-full h-full object-cover object-[100%_15%] scale-[1.35]" /></span>
+                        <div>
+                            <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Media</p>
+                            <p className="font-bold text-gray-800 dark:text-gray-100 text-sm">{userName}</p>
+                            <div className="flex gap-2 mt-1 lg:hidden">
+                                {socials.map(s => (
+                                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="text-gray-400 hover:text-pink-500">{s.icon}</a>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 sm:justify-center">
+                        <span className="px-3 py-1.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-bold">Web Developer</span>
+                        <span className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/15 text-xs font-semibold text-gray-600 dark:text-gray-300">Designer</span>
+                        <span className="px-3 py-1.5 rounded-full border border-pink-200 bg-pink-50 dark:bg-pink-500/10 text-xs font-semibold text-pink-600 dark:text-pink-300">📍 {userLocation}</span>
+                    </div>
+                    <div className="flex gap-3">
+                        <a href="#contact" className="flex items-center gap-1 px-5 py-3 rounded-full bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm shadow-lg shadow-pink-500/30 transition active:scale-95">
                             {t.hero.getInTouch} <ArrowRightIcon />
                         </a>
-                        <a
-                            href={resumeUrl || undefined}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`w-full sm:w-auto flex items-center justify-center px-6 py-3 bg-white/70 dark:bg-[#14181f]/70 backdrop-blur-sm border border-gray-200/80 dark:border-white/10 text-gray-700 dark:text-gray-200 font-semibold rounded-xl shadow-md hover:bg-white dark:hover:bg-gray-700 transition-all duration-300 font-space ${!resumeUrl ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}`}
-                            data-magnetic
-                        >
+                        <a href={resumeUrl || undefined} target="_blank" rel="noopener noreferrer"
+                           className={`flex items-center gap-1 px-5 py-3 rounded-full border border-gray-200 dark:border-white/15 font-bold text-sm text-gray-700 dark:text-gray-200 hover:border-pink-300 hover:text-pink-500 transition active:scale-95 ${!resumeUrl ? 'opacity-50 pointer-events-none' : ''}`}>
                             <DownloadIcon /> {t.hero.downloadResume}
                         </a>
                     </div>
-
-                    {/* Social profiles */}
-                    <div className="hero-fade-in mt-10 flex justify-center lg:justify-start space-x-5 text-gray-500 dark:text-gray-400">
-                        {[
-                            { href: socialLinks?.website, icon: <LinkIcon /> },
-                            { href: socialLinks?.linkedin, icon: <LinkedInIcon /> },
-                            { href: socialLinks?.github, icon: <GithubIcon /> },
-                            { href: socialLinks?.behance, icon: <BehanceIcon /> },
-                            { href: socialLinks?.dribbble, icon: <DribbbleIcon /> },
-                            { href: socialLinks?.instagram, icon: <InstagramIcon /> },
-                        ].map((social, index) =>
-                            social.href && social.href !== '#' && social.href !== '' ? (
-                                <a
-                                    key={index}
-                                    href={social.href}
-                                    className="p-2 rounded-full bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-gray-200/50 dark:border-gray-700/50 hover:text-primary dark:hover:text-primary-light hover:border-primary/50 transition-all duration-300"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    data-magnetic
-                                >
-                                    {social.icon}
-                                </a>
-                            ) : null
-                        )}
-                    </div>
-
-                    {/* Tablet-Only Inline Scroll Indicator (768px - 1024px) */}
-                    <div className="hidden md:flex lg:hidden flex-col items-center gap-2 opacity-60 mt-14 pb-8 z-10">
-                        <span className="text-[10px] tracking-widest uppercase font-bold text-gray-400 dark:text-gray-500">Scroll Down</span>
-                        <div className="w-5 h-9 rounded-full border-2 border-gray-400 dark:border-gray-600 flex justify-center p-1.5">
-                            <div className="w-1 h-2 rounded-full bg-primary animate-bounce" />
-                        </div>
-                    </div>
                 </div>
-
-                {/* DESKTOP ONLY: Hanging ID Card Container */}
-                <div className="hidden lg:flex lg:w-1/2 justify-center relative w-full h-[600px] select-none overflow-visible pt-0 parallax-avatar z-10">
-                    {renderCard(dCardX, dCardY, dPathD, dClipX, dClipY, false)}
-                </div>
-            </div>
-
-            {/* Scroll Indicator */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 pointer-events-none hidden sm:flex md:hidden lg:flex flex-col items-center gap-2 opacity-60">
-                <span className="text-[10px] tracking-widest uppercase font-bold text-gray-400 dark:text-gray-500">Scroll Down</span>
-                <div className="w-5 h-9 rounded-full border-2 border-gray-400 dark:border-gray-600 flex justify-center p-1.5">
-                    <div className="w-1 h-2 rounded-full bg-primary animate-bounce" />
-                </div>
-            </div>
+            </motion.div>
         </section>
     );
 };
