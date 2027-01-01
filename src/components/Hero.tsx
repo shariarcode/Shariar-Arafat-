@@ -109,7 +109,7 @@ const Hero: React.FC = () => {
                     {/* Huge central photo */}
                     <div className="order-1 lg:order-2 relative rounded-[2rem] sm:rounded-[2.8rem] overflow-hidden bg-pink-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,.6)] min-h-[500px] sm:min-h-[560px] lg:min-h-0 h-full">
                         <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-top blur-2xl scale-110 opacity-60" />
-                        <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[88%_10%] md:object-[82%_10%] scale-[1.02] md:max-lg:[transform:translateX(-8%)_scale(1.12)] lg:object-[74%_6%] lg:[transform:translateX(-12%)_scale(1.55)] lg:origin-[74%_18%]" />
+                        <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[84%_8%] md:object-[82%_10%] scale-[1.18] origin-[50%_16%] md:max-lg:[transform:translateX(-6%)_scale(1.22)] lg:object-[74%_6%] lg:[transform:translateX(-12%)_scale(1.62)] lg:origin-[74%_18%]" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
                         <button
                             onClick={() => setLiked(v => !v)} aria-label="Like"
