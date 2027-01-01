@@ -106,33 +106,24 @@ const Header: React.FC = () => {
         }
     };
 
-    const visibleNavLinks = [
-        ...(content.sections || [])
-            .filter(section => 
-                section.visible && 
-                section.id !== 'hero' && 
-                section.id !== 'stats' && 
-                section.id !== 'expertise' && 
-                section.id !== 'analytics' &&
-                hasSectionContent(section.id)
-            )
-            .map(section => ({
-                id: section.id,
-                label: section.navLabel,
-                path: `/#${section.id}`
-            })),
-        ...(content.customPages || [])
-            .filter(page => page.visible && page.showInNav)
-            .map(page => ({
-                id: page.id,
-                label: page.navLabel,
-                path: `/p/${page.slug}`
-            }))
+    const ESSENTIAL = ['about','skills','work','german','contact'];
+    const EXTRA = [
+        { id:'resume', label:'Resume' }, { id:'education', label:'Education' },
+        { id:'pricing', label:'Pricing' }, { id:'blog', label:'Blog' },
+        { id:'faq', label:'FAQ' }, { id:'process', label:'Process' },
+        { id:'github', label:'GitHub' }, { id:'resources', label:'Resources' },
+        { id:'guestbook', label:'Guestbook' },
     ];
-
-    const mainLinksLimit = 6;
-    const mainLinks = visibleNavLinks.slice(0, mainLinksLimit);
-    const moreLinks = visibleNavLinks.slice(mainLinksLimit);
+    const sectionLabel = (id:string) => (content.sections||[]).find(sec=>sec.id===id)?.navLabel || id[0].toUpperCase()+id.slice(1);
+    const visibleNavLinks = [
+        { id:'hero', label:'Home', path:'/#hero' },
+        ...ESSENTIAL.map(id=>({ id, label: sectionLabel(id), path:`/#${id}` })),
+        ...EXTRA.filter(e=>hasSectionContent(e.id)).map(e=>({ id:e.id, label:e.label, path:`/#${e.id}` })),
+        ...(content.customPages || []).filter(page => page.visible && page.showInNav)
+            .map(page => ({ id: page.id, label: page.navLabel, path: `/p/${page.slug}` }))
+    ];
+    const mainLinks = visibleNavLinks.slice(1, 6);
+    const moreLinks = visibleNavLinks.slice(6);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -280,7 +271,7 @@ const Header: React.FC = () => {
                             <div className="flex items-center gap-1">
                                 <button
                                     onClick={handleMenuToggle}
-                                    className="lg:hidden p-2.5 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all"
+                                    className="p-2.5 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all"
                                     aria-label="Toggle menu"
                                     data-magnetic
                                 >
@@ -295,12 +286,12 @@ const Header: React.FC = () => {
 
             {/* Mobile Menu Overlay */}
             <div
-                className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] transition-opacity duration-500 lg:hidden ${isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+                className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] transition-opacity duration-500 ${isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 onClick={closeMenu}
             />
 
             {/* Mobile Menu Drawer */}
-            <div className={`fixed top-0 right-0 h-full w-4/5 max-w-xs z-[201] transform transition-transform duration-500 ease-in-out lg:hidden ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+            <div className={`fixed top-0 right-0 h-full w-4/5 max-w-xs z-[201] transform transition-transform duration-500 ease-in-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
                 <div className="h-full bg-white dark:bg-dark-bg shadow-[-10px_0_30px_rgba(0,0,0,0.1)] flex flex-col">
                     <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-800">
                         <span className="font-black text-2xl text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">{initials}</span>

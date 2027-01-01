@@ -66,6 +66,7 @@ const AppInner: React.FC = () => {
     const [showEditor, setShowEditor] = useState(false);
     const [isChatOpen, setIsChatOpen] = useState(false);
     const [showNewsletter, setShowNewsletter] = useState(false);
+    const [activeExtra, setActiveExtra] = useState<string | null>(null);
     
     const location = useLocation();
     const currentPath = location.pathname;
@@ -144,6 +145,18 @@ const AppInner: React.FC = () => {
             clearTimeout(timer);
         };
     }, [showScrollTop]);
+
+    const EXTRA_SECTIONS = ['resume','education','pricing','blog','faq','process','github','resources','guestbook'];
+    useEffect(() => {
+        const onHash = () => {
+            const id = window.location.hash.replace('#','');
+            setActiveExtra(EXTRA_SECTIONS.includes(id) ? id : null);
+        };
+        onHash();
+        window.addEventListener('hashchange', onHash);
+        return () => window.removeEventListener('hashchange', onHash);
+    }, []);
+    useEffect(() => { document.body.style.overflow = activeExtra ? 'hidden' : ''; }, [activeExtra]);
 
     const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -228,10 +241,9 @@ const AppInner: React.FC = () => {
     } else {
         mainContent = (
             <main className="relative z-10">
-                {(content.sections || []).map(section => {
-                    const Component = SECTION_COMPONENTS[section.id];
-                    if (!Component || !section.visible) return null;
-                    return <Component key={section.id} />;
+                {['hero','about','skills','work','german','contact'].map(id => {
+                    const Component = SECTION_COMPONENTS[id];
+                    return Component ? <Component key={id} /> : null;
                 })}
             </main>
         );
@@ -255,6 +267,16 @@ const AppInner: React.FC = () => {
                 {mainContent}
             </Suspense>
 
+            {activeExtra && SECTION_COMPONENTS[activeExtra] && (
+                <div className="fixed inset-0 z-[150] bg-[#fdf3f7] dark:bg-[#171016] overflow-y-auto">
+                    <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-8 py-3 bg-white/80 dark:bg-[#21161d]/80 backdrop-blur-xl border-b border-pink-100 dark:border-white/10">
+                        <span className="font-black italic text-lg text-gray-900 dark:text-white font-space capitalize">{activeExtra}</span>
+                        <button onClick={() => { history.pushState(null,'',window.location.pathname); setActiveExtra(null); }}
+                            className="px-4 py-2 rounded-full bg-pink-500 text-white text-sm font-bold shadow-lg shadow-pink-500/30 active:scale-95 transition">✕ Close</button>
+                    </div>
+                    <Suspense fallback={null}>{React.createElement(SECTION_COMPONENTS[activeExtra])}</Suspense>
+                </div>
+            )}
             <Footer onAdminClick={handleAdminClick} />
             <CookieConsent />
             

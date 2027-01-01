@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { ArrowRightIcon, DownloadIcon, LinkIcon, LinkedInIcon, BehanceIcon, DribbbleIcon, InstagramIcon, GithubIcon } from './Icons';
+import { ArrowRightIcon, DownloadIcon, FacebookIcon, YoutubeIcon, ThreadsIcon, LinkedInIcon, InstagramIcon, GithubIcon } from './Icons';
 import { motion } from 'framer-motion';
 import { heroBurgundy } from '../assets/heroBurgundy';
 
@@ -29,23 +29,22 @@ const Hero: React.FC = () => {
     }, [displayedRole, isDeleting, currentRoleIndex, heroRoles]);
 
     const socials = [
-        { href: socialLinks?.github, icon: <GithubIcon />, label: 'GitHub' },
-        { href: socialLinks?.instagram, icon: <InstagramIcon />, label: 'Instagram' },
-        { href: socialLinks?.linkedin, icon: <LinkedInIcon />, label: 'LinkedIn' },
-        { href: socialLinks?.behance, icon: <BehanceIcon />, label: 'Behance' },
-        { href: socialLinks?.dribbble, icon: <DribbbleIcon />, label: 'Dribbble' },
-        { href: socialLinks?.website, icon: <LinkIcon />, label: 'Website' },
-    ].filter(s => s.href && s.href !== '#' && s.href !== '');
-
+        { href: 'https://facebook.com/shariararafat.official', icon: <FacebookIcon />, label: 'Facebook' },
+        { href: 'https://instagram.com/shariar_arafat_7', icon: <InstagramIcon />, label: 'Instagram' },
+        { href: 'https://www.youtube.com/@shariar_arafat_07', icon: <YoutubeIcon />, label: 'YouTube' },
+        { href: 'https://www.threads.com/@shariar_arafat.official', icon: <ThreadsIcon />, label: 'Threads' },
+        { href: 'https://github.com/shariarcode', icon: <GithubIcon />, label: 'GitHub' },
+        ...(socialLinks?.linkedin && socialLinks.linkedin !== '#' ? [{ href: socialLinks.linkedin, icon: <LinkedInIcon />, label: 'LinkedIn' }] : []),
+    ];
     return (
-        <section id="hero" className="relative overflow-hidden bg-[#fdf3f7] dark:bg-[#171016] pt-24 sm:pt-28 pb-10 px-3 sm:px-6 font-sans">
+        <section id="hero" className="relative overflow-hidden bg-[#fdf3f7] dark:bg-[#171016] pt-[72px] pb-2 px-2 sm:px-3 font-sans min-h-screen">
             <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-pink-300/40 blur-3xl pointer-events-none" aria-hidden="true" />
             <div className="absolute -bottom-40 -right-24 w-96 h-96 rounded-full bg-rose-200/50 blur-3xl pointer-events-none" aria-hidden="true" />
 
             <motion.div
                 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="relative max-w-6xl mx-auto bg-white dark:bg-[#21161d] rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_30px_80px_-20px_rgba(236,44,140,0.35)] border border-pink-100 dark:border-white/10 p-3 sm:p-5"
+                className="relative w-full max-w-none mx-auto min-h-[calc(100vh-84px)] flex flex-col bg-white dark:bg-[#21161d] rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_30px_80px_-20px_rgba(236,44,140,0.35)] border border-pink-100 dark:border-white/10 p-3 sm:p-5"
             >
                 {/* Top bar */}
                 <div className="flex items-center justify-between px-2 sm:px-4 py-2">
@@ -66,7 +65,7 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* Main card body */}
-                <div className="mt-3 grid lg:grid-cols-[220px_1fr_64px] gap-3">
+                <div className="mt-3 grid lg:grid-cols-[240px_1fr_72px] gap-3 flex-1">
                     {/* Left info panel */}
                     <div className="order-2 lg:order-1 flex lg:flex-col flex-wrap items-center lg:items-start gap-3 px-2 sm:px-4 py-2 lg:py-6">
                         <div>
@@ -92,7 +91,7 @@ const Hero: React.FC = () => {
                     </div>
 
                     {/* Huge central photo */}
-                    <div className="order-1 lg:order-2 relative rounded-[1.6rem] sm:rounded-[2rem] overflow-hidden bg-pink-100 min-h-[420px] sm:min-h-[520px]">
+                    <div className="order-1 lg:order-2 relative rounded-[1.6rem] sm:rounded-[2rem] overflow-hidden bg-pink-100 min-h-[460px] sm:min-h-[560px] lg:min-h-0 h-full">
                         <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-top blur-2xl scale-110 opacity-60" />
                         <img src={heroImage} alt={userName} className="absolute inset-0 w-full h-full object-cover object-[88%_12%] scale-[1.05] lg:object-[78%_15%] lg:scale-[1.10] lg:translate-x-[8%]" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
@@ -110,7 +109,7 @@ const Hero: React.FC = () => {
                     </div>
 
                     {/* Right icon rail */}
-                    <div className="order-3 hidden lg:flex flex-col items-center gap-3 py-6">
+                    <div className="order-3 flex lg:flex-col flex-row flex-wrap justify-center items-center gap-2.5 py-3 lg:py-6">
                         <button onClick={() => setLiked(v => !v)} aria-label="Like" className={`w-11 h-11 rounded-full grid place-items-center shadow transition active:scale-90 ${liked ? 'bg-pink-500 text-white' : 'bg-pink-50 dark:bg-white/10 text-pink-500'}`}>♥</button>
                         {socials.map(s => (
                             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
@@ -118,7 +117,7 @@ const Hero: React.FC = () => {
                                 {s.icon}
                             </a>
                         ))}
-                        <span className="mt-auto text-pink-500" aria-hidden="true">★</span>
+                        <span className="lg:mt-auto text-pink-500" aria-hidden="true">★</span>
                     </div>
                 </div>
 
@@ -129,9 +128,9 @@ const Hero: React.FC = () => {
                         <div>
                             <p className="text-[11px] font-bold tracking-widest uppercase text-gray-400">Media</p>
                             <p className="font-bold text-gray-800 dark:text-gray-100 text-sm">{userName}</p>
-                            <div className="flex gap-2 mt-1 lg:hidden">
+                            <div className="flex gap-2 mt-2">
                                 {socials.map(s => (
-                                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="text-gray-400 hover:text-pink-500">{s.icon}</a>
+                                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="w-9 h-9 rounded-full grid place-items-center bg-pink-50 dark:bg-white/10 text-pink-600 dark:text-pink-300 border border-pink-100 hover:bg-pink-500 hover:text-white transition [&>svg]:w-[18px] [&>svg]:h-[18px]">{s.icon}</a>
                                 ))}
                             </div>
                         </div>
