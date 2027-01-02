@@ -37,7 +37,7 @@ Return ONLY the enhanced text without any explanations, quotes, or conversationa
                 'X-Title': 'Portfolio AI Writing Enhancer',
             },
             body: JSON.stringify({
-                model: 'nvidia/nemotron-3-super-120b-a12b:free',
+                models: ['openrouter/free', 'nvidia/nemotron-3.5-lightning:free'],
                 messages: [
                     { role: 'system', content: systemInstruction },
                     { role: 'user', content: `Enhance this text: ${text}` },

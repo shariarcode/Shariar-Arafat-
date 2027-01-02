@@ -111,6 +111,17 @@ const Contact: React.FC = () => {
                 console.error("Failed to save to Supabase inbox:", dbError);
             }
 
+            // Also note it in the unified Website Messages inbox
+            try {
+                await supabase.from('assistant_messages').insert([{
+                    question: `[Contact form] ${formData.name} <${formData.email}> — ${formData.subject}: ${formData.message}`,
+                    answer: '',
+                    source: 'contact-form'
+                }]);
+            } catch (dbError) {
+                console.error("Failed to note contact message:", dbError);
+            }
+
             setStatus('success');
             showToast('Message sent! I\'ll get back to you shortly. 🎉', 'success');
             setFormData({ name: '', email: '', subject: '', message: '' });

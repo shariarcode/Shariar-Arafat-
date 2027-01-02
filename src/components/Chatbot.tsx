@@ -19,12 +19,8 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
 
     // Initialize with welcome message from settings
     useEffect(() => {
-        if (aiSettings?.welcomeMessage) {
-            setMessages([{ role: 'model', text: aiSettings.welcomeMessage }]);
-        } else {
-            setMessages([{ role: 'model', text: "Hello! I'm Shariar's AI assistant. How can I help you today?" }]);
-        }
-    }, [aiSettings?.welcomeMessage]);
+        setMessages([{ role: 'model', text: "Hello! I'm DR. DOOM, Shariar's assistant. Ask me about his skills, projects or German learning — or leave a message and I'll note it for him." }]);
+    }, []);
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -72,11 +68,10 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
 
         } catch (err: any) {
             console.error("AI chat error:", err);
-            const errorMessage = err.message || "Sorry, I couldn't get a response. Please try again later.";
-            setError(errorMessage);
+            setError(null);
             setMessages(prev => {
                 const latestMessages = [...prev];
-                latestMessages[latestMessages.length - 1] = { role: 'model', text: "Sorry, I couldn't get a response. Please try again later." };
+                latestMessages[latestMessages.length - 1] = { role: 'model', text: "Thanks for your message! I've noted it for Shariar. You can also reach him through the Contact form." };
                 return latestMessages;
             });
         } finally {
@@ -114,10 +109,10 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
             });
         } catch (err: any) {
             console.error("AI chat error:", err);
-            setError(err.message || "Sorry, I couldn't get a response. Please try again later.");
+            setError(null);
             setMessages(prev => {
                 const latestMessages = [...prev];
-                latestMessages[latestMessages.length - 1] = { role: 'model', text: "Sorry, I couldn't get a response. Please try again later." };
+                latestMessages[latestMessages.length - 1] = { role: 'model', text: "Thanks for your message! I've noted it for Shariar. You can also reach him through the Contact form." };
                 return latestMessages;
             });
         } finally {
@@ -131,7 +126,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
             <div className="flex-shrink-0 flex items-center justify-between p-4 bg-gray-100 dark:bg-gray-900 rounded-t-2xl sm:rounded-t-lg border-b border-gray-200 dark:border-gray-700">
                 <div className="flex items-center gap-2">
                     <SparklesIcon className="text-primary" />
-                    <h3 className="font-bold text-lg text-gray-900 dark:text-white">AI Assistant</h3>
+                    <h3 className="font-bold text-lg text-gray-900 dark:text-white">DR. DOOM — AI Assistant</h3>
                 </div>
                 <button onClick={onClose} className="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
                     <CloseIcon />
@@ -184,7 +179,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
                         type="text"
                         value={userInput}
                         onChange={(e) => setUserInput(e.target.value)}
-                        placeholder="Ask about my skills..."
+                        placeholder="Ask DR. DOOM about Shariar..."
                         disabled={isLoading}
                         className="w-full px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full text-base sm:text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:outline-none disabled:opacity-50"
                     />
