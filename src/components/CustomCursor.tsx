@@ -4,7 +4,6 @@ import gsap from 'gsap';
 const CustomCursor: React.FC = () => {
     const dotRef = useRef<HTMLDivElement>(null);
     const ringRef = useRef<HTMLDivElement>(null);
-    const labelRef = useRef<HTMLDivElement>(null);
     
     const mouse = useRef({ x: -100, y: -100 });
     const ringPos = useRef({ x: -100, y: -100 });
@@ -66,9 +65,6 @@ const CustomCursor: React.FC = () => {
                     scale: 1,
                     duration: 0.2
                 });
-                if (labelRef.current) {
-                    gsap.to(labelRef.current, { opacity: 0, duration: 0.2 });
-                }
             }
 
             if (!activeMagnetic.current) {
@@ -120,11 +116,6 @@ const CustomCursor: React.FC = () => {
                     duration: 0.2
                 });
 
-                if (labelRef.current) {
-                    const tag = target.closest('a') ? 'View' : 'Click';
-                    labelRef.current.textContent = tag;
-                    gsap.to(labelRef.current, { opacity: 1, duration: 0.2 });
-                }
             }
 
             if (magnetic) {
@@ -167,9 +158,6 @@ const CustomCursor: React.FC = () => {
                     scale: 1,
                     duration: 0.2
                 });
-                if (labelRef.current) {
-                    gsap.to(labelRef.current, { opacity: 0, duration: 0.2 });
-                }
             }
 
             const magnetic = target.closest('[data-magnetic]');
@@ -230,12 +218,6 @@ const CustomCursor: React.FC = () => {
                     zIndex: 9998
                 }}
             >
-                {/* Center Label */}
-                <div
-                    ref={labelRef}
-                    className="text-[9px] font-bold text-white uppercase tracking-wider whitespace-nowrap"
-                    style={{ opacity: 0 }}
-                />
             </div>
         </div>
     );
